@@ -31,6 +31,7 @@
   --radius: 20px;
   --radius-lg: 28px;
   --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --focus-ring: var(--blue);
   --font: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
 }
 
@@ -75,7 +76,8 @@ body {
 .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
 
 a { color: var(--blue); }
-a:focus-visible, button:focus-visible, .btn:focus-visible { outline: 3px solid color-mix(in srgb, var(--blue) 45%, transparent); outline-offset: 3px; border-radius: 10px; }
+/* Solid, so the ring keeps at least 3:1 contrast against the page. */
+a:focus-visible, button:focus-visible, .btn:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 3px; border-radius: 10px; }
 ::selection { background: color-mix(in srgb, var(--blue) 25%, transparent); }
 /* Even line lengths in headings, and no single orphan word at the end of a paragraph. */
 h1, h2, h3 { text-wrap: balance; }
@@ -120,7 +122,9 @@ html.theme-vt *, html.theme-vt *::before, html.theme-vt *::after { transition: n
   .nav { transition: border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s var(--ease); }
   .nav.nav-hidden { transform: translateY(-100%); box-shadow: none; }
 }
-html.menu-lock { overflow: hidden; }
+/* Lock scrolling on body, not on html: with html locked, body (overflow-x: hidden)
+   becomes its own scroll box and the sticky nav, open menu included, scrolls off-screen. */
+html.menu-lock body { overflow: hidden; }
 .nav-inner {
   max-width: 1120px;
   margin: 0 auto;
@@ -599,7 +603,8 @@ html.nav-pill-ready .nav-links a.active { background: transparent; }
 .cert-chip:hover { color: var(--text); border-color: var(--border-strong); }
 .cert-chip[aria-pressed="true"] { color: var(--blue); background: var(--blue-soft); border-color: color-mix(in srgb, var(--blue) 40%, var(--border)); }
 .cert-chip-count { min-width: 20px; padding: 1px 6px; border-radius: 999px; background: var(--bg-soft); color: var(--muted); font-size: 0.74rem; text-align: center; font-variant-numeric: tabular-nums; }
-.cert-chip[aria-pressed="true"] .cert-chip-count { background: color-mix(in srgb, var(--blue) 16%, transparent); color: var(--blue); }
+.cert-chip[aria-pressed="true"] .cert-chip-count { background: var(--blue); color: #fff; }
+:root[data-theme="dark"] .cert-chip[aria-pressed="true"] .cert-chip-count { color: #04111f; }
 .cert-card {
   display: flex;
   flex-direction: column;
@@ -672,7 +677,7 @@ html.nav-pill-ready .nav-links a.active { background: transparent; }
 .cert-linked .cert-verify::after { content: ""; position: absolute; inset: 0; z-index: 1; border-radius: inherit; }
 .cert-linked:hover .cert-verify { text-decoration: underline; text-underline-offset: 3px; }
 .cert-linked .cert-verify:focus-visible { outline: none; }
-.cert-linked:has(.cert-verify:focus-visible) { outline: 3px solid color-mix(in srgb, var(--blue) 45%, transparent); outline-offset: 3px; }
+.cert-linked:has(.cert-verify:focus-visible) { outline: 3px solid var(--focus-ring); outline-offset: 3px; }
 .cert-feature {
   grid-column: span 2;
   padding: 30px;
@@ -753,9 +758,12 @@ html:not(.js) .job-dot { background: var(--blue); }
 }
 .job-card:hover { box-shadow: var(--shadow); border-color: var(--border-strong); }
 .job h3 { margin: 0 0 14px; font-size: 1.25rem; letter-spacing: -0.025em; }
-.role { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; margin: 0 0 10px; }
+.job-loc { margin: -10px 0 14px; font-size: 0.9rem; color: var(--muted); }
+/* One line per title, so a role with two titles reads as two entries. */
+.role { display: grid; gap: 6px; margin: 0 0 10px; }
+.role-title { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin: 0; }
 .role strong { font-size: 1rem; }
-.role-dates { font-size: 0.82rem; font-weight: 600; color: var(--muted); padding: 2px 9px; border-radius: 999px; background: var(--bg-soft); border: 1px solid var(--border); margin-right: 8px; }
+.role-dates { font-size: 0.82rem; font-weight: 600; color: var(--muted); padding: 2px 9px; border-radius: 999px; background: var(--bg-soft); border: 1px solid var(--border); }
 .role-dur { margin-left: 4px; padding-left: 8px; border-left: 1px solid var(--border-strong); color: var(--soft-text); }
 .job ul { margin: 0 0 18px; padding-left: 0; list-style: none; }
 .job ul:last-child { margin-bottom: 0; }
@@ -764,6 +772,8 @@ html:not(.js) .job-dot { background: var(--blue); }
 
 /* ---------- Projects (dark band) ---------- */
 .dark-band { background: #070c16; color: #e7edf6; overflow: hidden; isolation: isolate; }
+/* Dark sections keep a light focus ring in both themes. */
+.dark-band, .contact-card { --focus-ring: #7cc4ff; }
 .dark-band-bg {
   position: absolute;
   inset: 0;
@@ -1040,15 +1050,29 @@ footer { padding: 56px 0 32px; border-top: 1px solid var(--border); }
   transition-delay: calc(var(--i, 0) * 90ms);
 }
 .reveal.visible { opacity: 1; transform: none; }
-.hero .reveal { transform: translateY(20px); }
+/* The hero shows from the first paint, so the name, photo and buttons never
+   wait for a script to fade them in. Where motion is allowed it rises into
+   place, in CSS alone. */
+.hero .reveal { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: no-preference) {
+  html:not(.sk-arrival) .hero .reveal { animation: hero-rise 0.7s var(--ease) both; animation-delay: calc(var(--i, 0) * 70ms); }
+  html:not(.sk-arrival) .hero .photo-card.reveal { animation-name: hero-rise-photo; }
+}
+@keyframes hero-rise { from { transform: translateY(14px); } }
+@keyframes hero-rise-photo { from { transform: translateY(14px) scale(0.98); } }
 .hero-text .reveal:nth-child(1) { --i: 0; }
 .hero-text .reveal:nth-child(2) { --i: 1; }
 .hero-text .reveal:nth-child(3) { --i: 2; }
 .hero-text .reveal:nth-child(4) { --i: 3; }
 .hero-text .reveal:nth-child(5) { --i: 4; }
 .hero-text .reveal:nth-child(6) { --i: 5; }
-.photo-card.reveal { --i: 2; transform: translateY(20px) scale(0.97); }
-.photo-card.reveal.visible { transform: none; }
+.photo-card.reveal { --i: 2; }
+/* Arriving from the other skin, the hero fades in as the arrival overlay opens.
+   head.js adds sk-arrival, which stays for the life of the page, with
+   sk-arriving, which comes off after 1.3 seconds: keying the rise above on
+   sk-arrival keeps it from starting over at that moment. */
+html.sk-arrival .hero .reveal:not(.visible) { opacity: 0; transform: translateY(20px); }
+html.sk-arrival .hero .photo-card.reveal:not(.visible) { transform: translateY(20px) scale(0.97); }
 html.sk-arriving .hero .reveal { transition-delay: calc(0.75s + var(--i, 0) * 90ms); }
 
 /* ---------- Responsive ---------- */
@@ -1070,14 +1094,27 @@ html.sk-arriving .hero .reveal { transition-delay: calc(0.75s + var(--i, 0) * 90
   .photo-glow { inset: 6%; border-radius: 50%; filter: blur(24px); }
   .float-badge { display: none; }
   .about-layout { grid-template-columns: 1fr; gap: 32px; }
-  .now-grid { grid-template-columns: 1fr; }
+  /* Now strip: a sideways swipe row with the next card peeking in, instead of
+     three full cards stacked down the page. It runs to the screen edges. */
+  .now-grid {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: min(84%, 360px);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding: 0 24px;
+    margin: 0 -24px;
+    padding: 4px 24px 14px;
+  }
+  .now-item { scroll-snap-align: start; }
   .cert-grid { grid-template-columns: repeat(2, 1fr); }
   .bento, .skill-grid { grid-template-columns: 1fr; }
   .project-feature { grid-column: auto; }
   .project-feature .project-points { columns: 1; }
   .section { padding: 80px 0; }
   .timeline::before, .timeline::after { left: 7px; }
-  .job { grid-template-columns: 1fr; padding-left: 36px; }
+  .job { grid-template-columns: 1fr; padding-left: 28px; }
   .job-dot { left: 1px; top: 4px; }
   .job-span { margin: 0 0 10px; text-align: left; padding: 0; }
 }
@@ -1108,6 +1145,7 @@ html.sk-arriving .hero .reveal { transition-delay: calc(0.75s + var(--i, 0) * 90
 }
 @media (max-width: 620px) {
   .footer-cols { grid-template-columns: 1fr 1fr; }
+  .now-grid { scroll-padding: 0 18px; margin: 0 -18px; padding: 4px 18px 14px; }
   .footer-bottom { padding-right: 60px; }
   .nav-pill { display: none; }
   html.nav-pill-ready .nav-links a.active { background: var(--blue-soft); }
@@ -1139,6 +1177,8 @@ html.sk-arriving .hero .reveal { transition-delay: calc(0.75s + var(--i, 0) * 90
   .cert-grid { grid-template-columns: 1fr; }
   .cert-feature { grid-column: auto; }
   .project, .project-feature { padding: 24px; border-radius: 22px; }
+  .job-card { padding: 20px 18px; }
+  .job h3 { font-size: 1.15rem; }
   .project-feature h3 { font-size: 1.5rem; }
   .education ul { margin-left: 0; flex-direction: column; }
   .contact-card { padding: 52px 20px; border-radius: 26px; }

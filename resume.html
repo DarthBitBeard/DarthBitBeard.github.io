@@ -53,7 +53,7 @@ permalink: /resume.html
     <h2>Experience</h2>
     {%- for job in r.jobs %}
     <div class="entry">
-      <h3>{{ job.employer | replace: " and ", " &amp; " }}</h3>
+      <h3>{{ job.employer | replace: " and ", " &amp; " }}{% if job.location %}, {{ job.location }}{% endif %}</h3>
       {%- for role in job.roles %}
       <div class="role">
         <p class="role-line">{% for t in role.titles %}{{ t.name }} | {{ t.dates }}{% unless forloop.last %}<span class="gap"></span>{% endunless %}{% endfor %}</p>

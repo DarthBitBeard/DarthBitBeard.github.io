@@ -23,7 +23,10 @@
   var menuToggle = document.getElementById("menuToggle");
   var menuLinks = document.getElementById("navLinks");
   /* While open: the page behind does not scroll, Tab cycles between the menu
-     button and the links, and a keyboard open moves focus to the first link. */
+     button and the links, and a keyboard open moves focus to the first link.
+     Focus moves use preventScroll: everything focused here sits in the sticky
+     nav, which is always on screen, and a plain focus() makes the browser
+     scroll the page to "reveal" it. */
   function setMenu(open, focusFirst) {
     if (!nav || !menuToggle) { return; }
     nav.classList.toggle("menu-open", open);
@@ -32,7 +35,7 @@
     menuToggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
     if (open && focusFirst && menuLinks) {
       var first = menuLinks.querySelector("a");
-      if (first) { first.focus(); }
+      if (first) { first.focus({ preventScroll: true }); }
     }
   }
   if (nav && menuToggle && menuLinks) {
@@ -41,13 +44,13 @@
     menuLinks.addEventListener("click", function (event) { if (event.target.closest("a")) { setMenu(false); } });
     document.addEventListener("keydown", function (event) {
       if (!nav.classList.contains("menu-open")) { return; }
-      if (event.key === "Escape") { setMenu(false); menuToggle.focus(); return; }
+      if (event.key === "Escape") { setMenu(false); menuToggle.focus({ preventScroll: true }); return; }
       if (event.key !== "Tab") { return; }
       var stops = [menuToggle].concat([].slice.call(menuLinks.querySelectorAll("a")));
       var index = stops.indexOf(document.activeElement);
       var next = index === -1 ? 0 : (index + (event.shiftKey ? -1 : 1) + stops.length) % stops.length;
       event.preventDefault();
-      stops[next].focus();
+      stops[next].focus({ preventScroll: true });
     });
     /* Close it if the window grows past the phone layout. */
     var wide = window.matchMedia("(min-width: 621px)");
