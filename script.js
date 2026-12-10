@@ -382,6 +382,40 @@
     if (!reduceMotion) { event.target.querySelectorAll("[data-count]").forEach(countUp); }
   });
 
+  /* ---------- On phones, fold long bullet lists behind "Show more" ----------
+     Each list in a job or project card keeps its first two bullets; the rest
+     wait behind a button. A card is only folded when that hides at least two
+     bullets. The CSS applies the folding on narrow screens only, so on wider
+     screens, in print and without JavaScript every bullet shows. */
+  var FOLD_KEEP = 2;
+  document.querySelectorAll(".job-card, #projects .project").forEach(function (card) {
+    var extras = [];
+    card.querySelectorAll("ul:not(.tags)").forEach(function (list) {
+      [].slice.call(list.children).forEach(function (item, i) {
+        if (i >= FOLD_KEEP) { extras.push(item); }
+      });
+    });
+    if (extras.length < 2) { return; }
+    extras.forEach(function (item) { item.classList.add("fold-extra"); });
+    card.classList.add("is-folded");
+    var foldBtn = document.createElement("button");
+    foldBtn.type = "button";
+    foldBtn.className = "fold-toggle";
+    foldBtn.setAttribute("aria-expanded", "false");
+    var moreLabel = "Show " + extras.length + " more";
+    foldBtn.textContent = moreLabel;
+    foldBtn.addEventListener("click", function () {
+      var before = foldBtn.getBoundingClientRect().top;
+      var open = card.classList.toggle("is-folded") === false;
+      foldBtn.setAttribute("aria-expanded", open ? "true" : "false");
+      foldBtn.textContent = open ? "Show less" : moreLabel;
+      /* When folding back up, keep the button where it was on screen. */
+      if (!open) { window.scrollBy(0, foldBtn.getBoundingClientRect().top - before); }
+    });
+    var link = card.querySelector(".project-link");
+    if (link) { card.insertBefore(foldBtn, link); } else { card.appendChild(foldBtn); }
+  });
+
   if (reduceMotion || !finePointer) { return; }
 
   /* ---------- Pointer effects (mouse and trackpad only) ---------- */
