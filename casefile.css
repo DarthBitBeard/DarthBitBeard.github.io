@@ -185,7 +185,9 @@ a:focus-visible, .btn:focus-visible, .board-btn:focus-visible { outline: 2px sol
 .menu-icon::before, .menu-icon::after { content: ""; position: absolute; left: 0; }
 .menu-icon::before { top: -6px; }
 .menu-icon::after { top: 6px; }
-html.menu-lock { overflow: hidden; }
+/* Lock scrolling on body, not on html: with html locked, body (overflow-x: hidden)
+   becomes its own scroll box and the sticky nav, open menu included, scrolls off-screen. */
+html.menu-lock body { overflow: hidden; }
 .nav.menu-open .menu-icon { background: transparent; }
 .nav.menu-open .menu-icon::before { transform: translateY(6px) rotate(45deg); }
 .nav.menu-open .menu-icon::after { transform: translateY(-6px) rotate(-45deg); }
@@ -444,6 +446,7 @@ html.menu-lock { overflow: hidden; }
 .now-item h3 { font-family: var(--serif); margin: 0 0 8px; font-size: 1.45rem; font-weight: 600; }
 .now-item p { margin: 0; color: var(--muted); font-size: 0.95rem; }
 .now-item p.case-no { color: var(--accent); }
+.now-item p.case-no time { white-space: nowrap; }
 
 /* ---------- Dossier / subject profile ---------- */
 .dossier {
@@ -789,6 +792,18 @@ html.sk-arriving .hero .reveal { transition-delay: calc(0.9s + var(--i, 0) * 90m
 }
 @media (max-width: 860px) {
   .hud-time { display: none; }
+  /* Now strip: a sideways swipe row of case cells, the next one peeking in,
+     instead of three cells stacked down the page. */
+  .now-grid {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: min(84%, 360px);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+  }
+  .now-item { scroll-snap-align: start; padding: 24px 22px; border-bottom: 0; border-right: 1px solid var(--line); }
+  .now-item:last-child { border-right: 0; }
   .section { padding: 72px 0; }
   .hero { padding: 56px 0 44px; }
   .project-grid { grid-template-columns: 1fr; }

@@ -32,7 +32,7 @@
     if (sessionStorage.getItem("lb-arrive") === skin) {
       sessionStorage.removeItem("lb-arrive");
       if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-        root.classList.add("sk-arriving");
+        root.classList.add("sk-arriving", "sk-arrival");
       }
     }
   } catch (e) {}

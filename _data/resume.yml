@@ -194,11 +194,13 @@ certifications:
     verify_url: "https://credentials.databricks.com/7da74bd0-5f47-4c93-b23c-72a7f54969da"
     verify_label: "Verify credential"
 
-# span is shown in the Case File skin's log line.
+# span is shown in the Case File skin's log line. location shows under the employer
+# on the Classic skin, and after it ("Employer, City, ST") elsewhere.
 jobs:
-  - employer: "Stan Weaver North and Central Florida, Tampa, FL"
+  - employer: "Stan Weaver North and Central Florida"
+    location: "Tampa, FL"
     short: "Stan Weaver"
-    span: "Nov 2024 — Present"
+    span: "Jul 2023 — Present"
     roles:
       - titles:
           - name: "IT Specialist II"
@@ -219,7 +221,8 @@ jobs:
           - "Delivered frontline IT support for hardware, software, and connectivity issues."
           - "Performed system setup, configuration, and routine maintenance."
           - "Documented solutions to support team knowledge sharing."
-  - employer: "Christian Life Fellowship, Cape Coral, FL"
+  - employer: "Christian Life Fellowship"
+    location: "Cape Coral, FL"
     span: "May 2022 — Jun 2023"
     roles:
       - titles:
@@ -229,7 +232,8 @@ jobs:
           - "Led technology operations, including live production systems, for weekly services and events."
           - "Coordinated technical volunteers and event technology needs."
           - "Resolved technical issues in real time to keep services running smoothly."
-  - employer: "Grace Family Church, Tampa, FL"
+  - employer: "Grace Family Church"
+    location: "Tampa, FL"
     span: "Nov 2015 — Jun 2022"
     roles:
       - titles:
@@ -269,10 +273,10 @@ projects:
     title: "Hack The Box Labs"
     meta: "May 2026 - Present"
     bullets:
+      - "Placed 11th overall as a team in the BSides Tampa Capture The Flag, capturing 19 of 24 flags, and was named Team MVP (as Beard98)."
       - "Practical training in vulnerability assessment, network enumeration, and privilege escalation using Kali Linux tooling."
       - "Bash and PowerShell scripting to automate reconnaissance and interact with target systems."
       - "Translating offensive security findings into defensive strategies for enterprise networks."
-      - "BSides Tampa CTF (11th Place): Competed in the BSides Tampa Capture The Flag competition, demonstrating practical offensive security, enumeration, and exploitation skills under pressure to secure an 11th place overall team finish. The team pwned 19 of 24 flags, and Beard98 was named Team MVP."
   - eyebrow: "Open Source Security Tool"
     icon: "lantern"
     title: "Lantern, Home Network Scanner"
