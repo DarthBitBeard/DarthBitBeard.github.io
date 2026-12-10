@@ -77,6 +77,10 @@
           {%- for pill in r.hero_pills %}
           <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>{{ pill }}</li>
           {%- endfor %}
+          {%- assign applied_skills = r.certifications | where_exp: "c", "c.name contains 'Applied Skills'" %}
+          {%- if applied_skills.size > 0 %}
+          <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>{{ applied_skills.size }} Microsoft Applied Skills</li>
+          {%- endif %}
         </ul>
       </div>
       <figure class="photo-card reveal" id="photoCard">
@@ -309,8 +313,7 @@
         <div>
           <p class="footer-h">Resume</p>
           <ul>
-            <li><a href="{{ p.resume_pdf }}" target="_blank" rel="noopener">View PDF<span class="sr-only"> (opens in a new tab)</span></a></li>
-            <li><a href="{{ p.resume_pdf }}" download>Download PDF</a></li>
+            <li><a href="{{ p.resume_pdf }}" target="_blank" rel="noopener">Resume (PDF)<span class="sr-only"> (opens in a new tab)</span></a></li>
             <li><a href="contact.vcf" download="{{ vcard_name }}">Save contact card</a></li>
           </ul>
         </div>

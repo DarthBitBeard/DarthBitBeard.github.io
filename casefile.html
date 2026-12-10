@@ -79,6 +79,10 @@ noindex: true
           {%- for pill in r.hero_pills %}
           <li>{{ pill }}</li>
           {%- endfor %}
+          {%- assign applied_skills = r.certifications | where_exp: "c", "c.name contains 'Applied Skills'" %}
+          {%- if applied_skills.size > 0 %}
+          <li>{{ applied_skills.size }} Microsoft Applied Skills</li>
+          {%- endif %}
         </ul>
       </div>
       <div class="hero-side">
