@@ -39,15 +39,14 @@ stats:
 
 # "Now" strip. as_of is shown on the page so readers can see how fresh it is.
 now:
-  as_of: 2026-11-01
+  as_of: 2026-12-03
   items:
+    - title: "Three Azure Applied Skills"
+      date: 2026-12-03
+      text: "Earned three Microsoft Applied Skills credentials in November and December 2026: Defender for Cloud compliance controls, secure Azure storage, and identity and access with Microsoft Entra. See the certifications below."
     - title: "CySA+ passed"
       date: 2026-10-31
       text: "Passed the CompTIA CySA+ (CS0-004) exam on October 31, 2026. Next on the ladder: SC-300."
-    - title: "Lantern ready for use"
-      date: 2026-10-28
-      text: "Open source home network scanner, ready to use and still being updated. See it in Security Projects below."
-      text_casefile: "Open source home network scanner, ready to use and still being updated. See it in the Evidence Board below."
     - title: "Honeypot live"
       date: 2026-10-30
       text: "Deployed October 28, 2026, on Oracle Cloud Always Free. T-Pot logged 149,551 attacks in 24 hours as of October 30, 2026, about 3,660 in the last hour. See the live dashboard in Security Projects below."
@@ -79,6 +78,8 @@ ticker_skills:
 
 # Dated log ticker on the Case File skin.
 timeline:
+  - date: "2026-12-03"
+    event: "3 AZURE APPLIED SKILLS EARNED"
   - date: "2026-10-31"
     event: "CYSA+ PASSED"
   - date: "2026-10-28"
@@ -237,12 +238,11 @@ projects:
     title: "Firewall, DNS, and Infrastructure Security"
     meta: "OPNsense | AdGuard | Hyper-V | Self-hosted, ongoing"
     bullets:
-      - "Protect the whole house with OPNsense as the firewall, with redundant firewall and DNS setups."
-      - "Use AdGuard for DNS blocking across the home network."
-      - "Run a Hyper-V server hosting an Uptime Kuma monitor and a domain controller for local Active Directory testing."
-      - "Host local services behind that protection, including a Jellyfin server for local media and a server with a 1080 Ti for local AI testing and tinkering."
-      - "High Availability Networking: Designed and deployed a highly available OPNsense firewall cluster utilizing CARP for seamless failover, integrated with Tailscale VPN for secure remote access."
-      - "Enterprise Virtualization &amp; DR: Administer a Microsoft Hyper-V environment hosting headless Linux servers and Docker containers, utilizing Veeam Backup &amp; Replication for comprehensive Disaster Recovery (DR) and automated backups."
+      - "Protect the whole home network with a highly available OPNsense firewall cluster, using CARP for seamless failover and Tailscale VPN for secure remote access."
+      - "Filter DNS across the network with AdGuard, set up redundantly so filtering keeps working if one server goes down."
+      - "Administer a Hyper-V environment hosting headless Linux servers, Docker containers, an Uptime Kuma monitor, and a domain controller for local Active Directory testing."
+      - "Back up the lab with Veeam Backup &amp; Replication for automated backups and disaster recovery."
+      - "Host local services behind that protection, including a Jellyfin media server and a server with a 1080 Ti for local AI testing."
   - eyebrow: "Live Defensive Honeypot"
     icon: "radar"
     title: "T-Pot Honeypot, Attack Telemetry"

@@ -85,7 +85,7 @@
         <div class="photo-frame">
           {% include photo.html sizes="(max-width: 860px) min(400px, calc(100vw - 44px)), 400px" %}
         </div>
-        <div class="float-badge float-badge--a" aria-hidden="true"><svg class="i" aria-hidden="true"><use href="#i-shield"/></svg><span><b>CySA+</b> certified</span></div>
+        <div class="float-badge float-badge--a" aria-hidden="true"><svg class="i" aria-hidden="true"><use href="#i-shield"/></svg><span><b>{{ r.certifications | size }}</b> certifications</span></div>
         <div class="float-badge float-badge--b"><svg class="i" aria-hidden="true"><use href="#i-pin"/></svg><span>{{ p.location }}</span></div>
         <figcaption class="sr-only">{{ p.photo_caption }}</figcaption>
       </figure>
