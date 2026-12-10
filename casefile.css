@@ -698,8 +698,6 @@ html.menu-lock { overflow: hidden; }
 }
 .project-link:hover { text-decoration: underline; }
 
-/* ---------- Volunteering ---------- */
-.volunteer-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
 .project {
   background: var(--panel);
   border: 1px solid var(--line);
@@ -793,7 +791,7 @@ html.sk-arriving .hero .reveal { transition-delay: calc(0.9s + var(--i, 0) * 90m
   .hud-time { display: none; }
   .section { padding: 72px 0; }
   .hero { padding: 56px 0 44px; }
-  .project-grid, .volunteer-grid { grid-template-columns: 1fr; }
+  .project-grid { grid-template-columns: 1fr; }
 }
 @media (max-width: 620px) {
   .nav-inner { gap: 10px; padding: 0 16px; }
@@ -854,4 +852,3 @@ html:not(.js) .decrypt, html:not(.js) .evidence::after, html:not(.js) .board-btn
   html:not(.js) .nav-links { display: flex; position: static; flex-direction: row; flex-wrap: wrap; gap: 4px 16px; width: 100%; padding: 0; border: 0; }
   html:not(.js) .nav-links a { padding: 6px 0; border: 0; }
 }
-.volunteer-grid > :only-child { grid-column: 1 / -1; }

@@ -43,7 +43,6 @@ noindex: true
       <a href="#certifications">Credentials</a>
       <a href="#experience">Operations</a>
       <a href="#projects">Evidence</a>
-      <a href="#volunteering">Affiliations</a>
       <a href="#contact">Contact</a>
     </div>
     <p class="hud-time" aria-hidden="true"><span class="rec-dot"></span>REC <span id="timecode">00:00:00:00</span></p>
@@ -190,10 +189,12 @@ noindex: true
 
   <section class="section" id="projects">
     <div class="wrap">
-      {%- assign proj_count = r.projects.size | prepend: '0' | slice: -2, 2 %}
-      <p class="section-label reveal">Evidence board // Security projects</p>
+      {%- assign shown_vol = r.volunteering | where_exp: "v", "v.hidden != true" %}
+      {%- assign board_items = r.projects | concat: shown_vol %}
+      {%- assign proj_count = board_items.size | prepend: '0' | slice: -2, 2 %}
+      <p class="section-label reveal">Evidence board // Projects and affiliations</p>
       {%- assign number_words = "Zero,One,Two,Three,Four,Five,Six,Seven,Eight,Nine,Ten,Eleven,Twelve" | split: "," %}
-      <h2 class="reveal">Hands-on security work. <em>{{ number_words[r.projects.size] | default: r.projects.size }} files.</em></h2>
+      <h2 class="reveal">Hands-on security work. <em>{{ number_words[board_items.size] | default: board_items.size }} files.</em></h2>
       <p class="board-meta reveal">EVIDENCE ARCHIVE / {{ proj_count }} FILES / SCROLL TO EXPLORE, DECRYPT TO READ</p>
       <div class="board-controls reveal">
         <button class="board-btn" id="boardPrev" type="button" aria-label="Previous evidence">&larr; Prev</button>
@@ -201,7 +202,7 @@ noindex: true
         <button class="board-btn board-btn--all" id="decryptAll" type="button">Decrypt all</button>
       </div>
       <div class="board" id="board">
-        {%- for proj in r.projects %}
+        {%- for proj in board_items %}
         <article class="evidence redacted reveal">
           <p class="file-no">EVIDENCE #{{ forloop.index | prepend: '0' | slice: -2, 2 }}</p>
           <h3>{{ proj.title }}</h3>
@@ -215,31 +216,6 @@ noindex: true
           <p><a class="project-link" href="{{ proj.link_url }}" target="_blank" rel="noopener">{{ proj.link_label }}<span class="sr-only"> (opens in a new tab)</span></a></p>
           {%- endif %}
           <button class="decrypt" type="button" aria-pressed="false">[ Decrypt file ]</button>
-        </article>
-        {%- endfor %}
-      </div>
-    </div>
-  </section>
-
-  <section class="section" id="volunteering">
-    <div class="wrap">
-      <p class="section-label reveal">Affiliations // Community</p>
-      <h2 class="reveal">Volunteer work <em>outside the day job</em></h2>
-      <div class="volunteer-grid">
-        {%- for vol in r.volunteering %}
-        {%- if vol.hidden %}{% continue %}{% endif %}
-        <article class="project reveal">
-          <p class="file-no">AFFILIATION #{{ forloop.index | prepend: '0' | slice: -2, 2 }}</p>
-          <h3>{{ vol.title }}</h3>
-          <p class="project-meta">{{ vol.eyebrow | upcase }} // {{ vol.meta }}</p>
-          <ul>
-            {%- for b in vol.bullets %}
-            <li>{{ b }}</li>
-            {%- endfor %}
-          </ul>
-          {%- if vol.link_url %}
-          <p><a class="project-link" href="{{ vol.link_url }}" target="_blank" rel="noopener">{{ vol.link_label }}<span class="sr-only"> (opens in a new tab)</span></a></p>
-          {%- endif %}
         </article>
         {%- endfor %}
       </div>
