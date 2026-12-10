@@ -409,21 +409,24 @@
   window.addEventListener("scroll", onScroll, { passive: true });
   onScroll();
 
-  /* ---------- Count-up for stat numbers like "6+ yrs" ---------- */
+  /* ---------- Count-up for stat numbers like "16", "3+ yrs" or "400K+" ----------
+     A number written with commas ("1,200") keeps them while it counts. */
   function countUp(el) {
-    var match = /^(\d+)(\D.*)?$/.exec(el.getAttribute("data-count") || "");
+    var match = /^(\d{1,3}(?:,\d{3})+|\d+)(\D.*)?$/.exec(el.getAttribute("data-count") || "");
     if (!match || /\//.test(match[2] || "")) { return; }
-    var target = parseInt(match[1], 10);
+    var grouped = match[1].indexOf(",") > -1;
+    var target = parseInt(match[1].replace(/,/g, ""), 10);
     var suffix = match[2] || "";
     var start = null;
+    function show(n) { el.textContent = (grouped ? n.toLocaleString("en-US") : String(n)) + suffix; }
     function tick(now) {
       if (start === null) { start = now; }
       var t = Math.min(1, (now - start) / 1100);
       var eased = 1 - Math.pow(1 - t, 3);
-      el.textContent = Math.round(target * eased) + suffix;
+      show(Math.round(target * eased));
       if (t < 1) { window.requestAnimationFrame(tick); }
     }
-    el.textContent = "0" + suffix;
+    show(0);
     window.requestAnimationFrame(tick);
   }
 

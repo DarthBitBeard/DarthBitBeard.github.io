@@ -37,7 +37,7 @@ permalink: /resume.html
 
   <section>
     <h2>Professional Summary</h2>
-    <p>{{ p.about | join: " " }}</p>
+    <p>{% if rp.summary %}{{ rp.summary }}{% else %}{{ p.about | join: " " }}{% endif %}</p>
   </section>
 
   <section>
