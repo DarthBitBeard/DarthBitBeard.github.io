@@ -1058,12 +1058,17 @@ html.sk-arriving .hero .reveal { transition-delay: calc(0.75s + var(--i, 0) * 90
 }
 @media (max-width: 860px) {
   .hero { padding: 64px 0 88px; }
-  .hero-split { grid-template-columns: 1fr; gap: 56px; text-align: center; }
+  .hero { padding-top: 40px; }
+  .hero-split { grid-template-columns: 1fr; gap: 20px; text-align: center; }
   .hero-sub { margin-left: auto; margin-right: auto; }
   .hero-ctas, .hero-pills { justify-content: center; }
-  .photo-card { justify-self: center; max-width: 360px; }
-  .float-badge--a { left: -18px; }
-  .float-badge--b { right: -12px; }
+  /* On phones the photo becomes a small round portrait above the name, so it
+     is seen without scrolling past the whole hero. */
+  .photo-card { order: -1; justify-self: center; max-width: 136px; }
+  .photo-frame { aspect-ratio: 1; border-radius: 50%; }
+  .photo-frame img { object-position: 50% 28%; }
+  .photo-glow { inset: 6%; border-radius: 50%; filter: blur(24px); }
+  .float-badge { display: none; }
   .about-layout { grid-template-columns: 1fr; gap: 32px; }
   .now-grid { grid-template-columns: 1fr; }
   .cert-grid { grid-template-columns: repeat(2, 1fr); }
@@ -1078,6 +1083,28 @@ html.sk-arriving .hero .reveal { transition-delay: calc(0.75s + var(--i, 0) * 90
 }
 @media (max-width: 860px) {
   .footer-grid { grid-template-columns: 1fr; gap: 28px; }
+}
+/* "Show more" folding for job and project bullets (script.js), phones only. */
+.fold-toggle { display: none; }
+@media screen and (max-width: 860px) {
+  .is-folded .fold-extra { display: none; }
+  .fold-toggle {
+    display: inline-flex;
+    align-items: center;
+    align-self: flex-start;
+    min-height: 40px;
+    margin: 2px 0 0;
+    padding: 0 16px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: var(--bg-soft);
+    color: var(--blue);
+    font: inherit;
+    font-size: 0.88rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .project .fold-toggle { color: #9ed3ff; background: rgba(255, 255, 255, 0.06); border-color: rgba(255, 255, 255, 0.14); }
 }
 @media (max-width: 620px) {
   .footer-cols { grid-template-columns: 1fr 1fr; }
@@ -1108,9 +1135,6 @@ html.sk-arriving .hero .reveal { transition-delay: calc(0.75s + var(--i, 0) * 90
   .nav-links .nav-links-mobile { display: block; margin-top: 6px; color: #fff; background: var(--blue); text-align: center; font-weight: 600; }
   :root[data-theme="dark"] .nav-links .nav-links-mobile { color: #04111f; }
   .hero h1 { letter-spacing: -0.045em; }
-  .float-badge { font-size: 0.78rem; padding: 8px 11px; }
-  .float-badge--a { left: -8px; }
-  .float-badge--b { right: -6px; }
   .now-head { flex-direction: column; align-items: flex-start; gap: 6px; }
   .cert-grid { grid-template-columns: 1fr; }
   .cert-feature { grid-column: auto; }
