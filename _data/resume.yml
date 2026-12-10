@@ -17,11 +17,16 @@ person:
   resume_pdf: "Landon_Beard_Resume.pdf"
   tagline: "A decade of technical experience, from corporate IT support to live production technology. Calm under pressure, clear with non-technical users, and methodical about root cause."
   photo_caption: "IT Specialist II, focused on security, automation, and infrastructure that stays up."
-  # One paragraph per item.
+  # One paragraph per item, in the first person. The certifications have their
+  # own section, so they are not listed here.
   about:
-    - "IT Specialist II and CompTIA CySA+ holder with a decade of technical experience spanning corporate IT support and live production technology. At Stan Weaver, provides advanced end user support, administers Active Directory, and builds Python automation that removes manual work, including document processing with PII redaction deployed as a self-restarting Windows service. Holds CompTIA CySA+, Security+, A+, and Network+, the CSAP and CSIS stackable certifications, ISC2 Certified in Cybersecurity, and Microsoft Azure Fundamentals."
-    - "Outside the day job, runs a high availability home lab behind a redundant OPNsense firewall cluster with DNS filtering and automated disaster recovery, built Lantern, an open source local-first network scanner, and operates a live defensive honeypot. Also leads Team SpringHill_Folders, a distributed computing team supporting protein folding research."
-    - "Focused on vulnerability management, identity and access, and detection work that holds up in production, not just in a lab."
+    - "I'm an IT Specialist II at Stan Weaver, where I provide advanced end-user support, administer Active Directory, and build Python automation that removes manual work, including document processing with PII redaction that runs as a self-restarting Windows service."
+    - "Outside work, I run a high-availability home lab behind a redundant OPNsense firewall cluster, built Lantern, an open source network scanner, and operate a live honeypot. I also lead Team SpringHill_Folders on Folding@Home. I focus on vulnerability management, identity and access, and detection that holds up in production, not just in a lab."
+  # The Case File skin's dossier uses this instead: the same facts, written about
+  # the subject rather than by them.
+  about_casefile:
+    - "IT Specialist II at Stan Weaver with a decade of technical experience, from corporate IT support to live production technology. Provides advanced end-user support, administers Active Directory, and builds Python automation that removes manual work, including document processing with PII redaction deployed as a self-restarting Windows service."
+    - "Outside the day job, runs a high-availability home lab behind a redundant OPNsense firewall cluster, built Lantern, an open source network scanner, and operates a live defensive honeypot. Leads Team SpringHill_Folders on Folding@Home. Focused on vulnerability management, identity and access, and detection work that holds up in production, not just in a lab."
 
 # The hero also adds a "N Microsoft Applied Skills" pill, counted from the certifications below.
 hero_pills:
@@ -30,13 +35,18 @@ hero_pills:
   - "ISC2 Certified in Cybersecurity"
   - "Microsoft Azure Fundamentals"
 
+# Keep each value short (it sits beside its text on phones) and put exact
+# figures and their dates in the text. Values count up as they scroll into view.
+# "[certifications]" in a value becomes the number of certifications below.
 stats:
-  - value: "6+ yrs"
-    text: "Live video production technology at Grace Family Church, leading the tech team"
+  - value: "[certifications]"
+    text: "Certifications, including CompTIA CySA+ and Security+, ISC2 CC, and Microsoft Azure"
+  - value: "400K+"
+    text: "Attacks on my live honeypot in 24 hours: 402,862 as of December 10, 2026"
   - value: "3+ yrs"
     text: "At Stan Weaver, from IT Specialist to IT Specialist II, in Tampa, FL"
-  - value: "24/7"
-    text: "Home lab and Folding@Home team running high-uptime Linux and Windows nodes"
+  - value: "228M+"
+    text: "Folding@Home points for Team SpringHill_Folders, which I founded and lead"
 
 # "Now" strip. as_of is shown on the page so readers can see how fresh it is.
 now:
@@ -62,6 +72,8 @@ ticker_skills:
   - "Vulnerability Assessment"
   - "Kali Linux"
   - "Microsoft Azure"
+  - "Microsoft Entra ID"
+  - "Docker"
   - "Bash"
   - "OPNsense"
   - "AdGuard"
@@ -261,7 +273,7 @@ projects:
     bullets:
       - "Deployed a T-Pot honeypot on an isolated Oracle Cloud Always Free virtual machine, with only decoy services exposed to the internet."
       - "Collects real SSH, SQL, SIP, and HTTP attack telemetry through Cowrie, Dionaea, Sentrypeer, and Tanner, with an attack map showing source countries and service types."
-      - "Logged 149,551 attacks in 24 hours as of October 30, 2026, up from 3,292 on October 28, 2026, with counts and trends shared only in sanitized form, no source IPs or payloads published."
+      - "Logged 402,862 attacks from 834 unique attackers in 60 countries in 24 hours as of December 10, 2026, with counts and trends shared only in sanitized form, no source IPs or payloads published."
     link_url: "https://threat.beardlab.us/display"
     link_label: "View the live attack dashboard"
   - eyebrow: "Offensive Security Practice"
@@ -312,11 +324,11 @@ skills:
   - group: "Security"
     items: ["network security", "information security", "vulnerability assessment", "vulnerability management", "incident response", "identity and access management", "penetration testing (lab)", "Kali Linux", "firewall and DNS filtering"]
   - group: "Systems and Support"
-    items: ["Active Directory", "Windows Server", "Office 365", "Hyper-V", "network administration", "firewalls", "remote troubleshooting", "hardware support"]
+    items: ["Active Directory", "Windows Server", "Office 365", "Hyper-V", "Linux (Ubuntu)", "Docker", "Veeam Backup &amp; Replication", "Tailscale", "network administration", "firewalls", "remote troubleshooting", "hardware support"]
   - group: "Scripting and Development"
     items: ["Python", "FastAPI", "PowerShell", "Bash", "SQL", "SQLite", "JavaScript", "React", "Node.js", "HTML"]
   - group: "Cloud"
-    items: ["Microsoft Azure"]
+    items: ["Microsoft Azure", "Microsoft Entra ID", "Microsoft Defender for Cloud", "Azure Storage", "Oracle Cloud"]
 
 education:
   - school: "Southeastern University"
@@ -326,11 +338,13 @@ education:
 
 # ---------------------------------------------------------------------------
 # Printable resume: resume.html, saved as Landon_Beard_Resume.pdf by
-# tools/make_resume_pdf.py. It reuses person, about, certifications, jobs,
-# education and skills from above. The entries below are written shorter
+# tools/make_resume_pdf.py. It reuses person, certifications, jobs, education
+# and skills from above. The entries below are written shorter
 # than the site versions so the resume stays at two pages.
 resume_pdf:
   website: "landonbeard.beardlab.us"
+  # Professional Summary, in resume voice. Without it the resume uses person.about.
+  summary: "IT Specialist II and CompTIA CySA+ holder with a decade of technical experience spanning corporate IT support and live production technology. At Stan Weaver, provides advanced end user support, administers Active Directory, and builds Python automation that removes manual work, including document processing with PII redaction deployed as a self-restarting Windows service. Holds CompTIA CySA+, Security+, A+, and Network+, the CSAP and CSIS stackable certifications, ISC2 Certified in Cybersecurity, and Microsoft Azure Fundamentals. Outside the day job, runs a high availability home lab behind a redundant OPNsense firewall cluster with DNS filtering and automated disaster recovery, built Lantern, an open source local-first network scanner, and operates a live defensive honeypot. Also leads Team SpringHill_Folders, a distributed computing team supporting protein folding research. Focused on vulnerability management, identity and access, and detection work that holds up in production, not just in a lab."
   projects:
     - title: "Lantern, Open Source Home Network Scanner"
       dates: "Oct 2026 - Present"
@@ -341,7 +355,7 @@ resume_pdf:
       dates: "Oct 2026 - Present"
       bullets:
         - "Deployed a T-Pot honeypot on an isolated Oracle Cloud virtual machine with only decoy services exposed, collecting real SSH, SQL, SIP, and HTTP attack telemetry through Cowrie, Dionaea, Sentrypeer, and Tanner."
-        - "Logged 149,551 attacks in 24 hours (Oct 30, 2026); counts and trends are shared only in sanitized form, with no source IPs or payloads published."
+        - "Logged 402,862 attacks in 24 hours (Dec 10, 2026); counts and trends are shared only in sanitized form, with no source IPs or payloads published."
     - title: "Hands-On Cybersecurity and Offensive Security Labs, Hack The Box"
       dates: "May 2026 - Present"
       bullets:

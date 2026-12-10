@@ -129,17 +129,20 @@ noindex: true
           <p><span>BASE</span> {{ p.locality }}, {{ p.region }}</p>
           <p><span>FIELD TIME</span> 10+ yrs</p>
           <p><span>AT STAN WEAVER</span> 3+ yrs</p>
-          <p><span>LAB UPTIME</span> 24/7</p>
+          <p><span>CERTIFICATIONS</span> {{ r.certifications | size }}</p>
           <p><span>FOCUS</span> Vuln mgmt // IAM // Detection</p>
         </div>
         <div class="dossier-col dossier-bio reveal">
           <p class="dossier-head">COMPETENCE ANALYSIS // READ ONLY</p>
-          {%- for para in p.about %}
+          {%- assign dossier_about = p.about_casefile | default: p.about %}
+          {%- for para in dossier_about %}
           <p>{{ para }}</p>
           {%- endfor %}
           <div class="about-stats">
+            {%- assign cert_count = r.certifications | size %}
             {%- for s in r.stats %}
-            <p><b>{{ s.value }}</b> {{ s.text }}</p>
+            {%- assign sv = s.value | replace: "[certifications]", cert_count %}
+            <p><b>{{ sv }}</b> {{ s.text }}</p>
             {%- endfor %}
           </div>
         </div>

@@ -1179,6 +1179,7 @@ html.sk-arriving .hero .reveal { transition-delay: calc(0.75s + var(--i, 0) * 90
 /* ---------- Stagger order (was inline style attributes, blocked by the CSP) ---------- */
 .now-grid > :nth-child(2), .about-stats > :nth-child(2) { --i: 1; }
 .now-grid > :nth-child(3), .about-stats > :nth-child(3) { --i: 2; }
+.about-stats > :nth-child(4) { --i: 3; }
 .cert-grid > :nth-child(3n + 2) { --i: 1; }
 .cert-grid > :nth-child(3n) { --i: 2; }
 .bento > :nth-child(2n), .skill-grid > :nth-child(2n) { --i: 1; }

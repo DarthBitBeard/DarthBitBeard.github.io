@@ -15,6 +15,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import time
 from pathlib import Path
 
 from pypdf import PdfReader, PdfWriter
@@ -46,8 +47,26 @@ def find_browser() -> str:
     sys.exit("Could not find Microsoft Edge or Google Chrome.")
 
 
+def wait_for_file(path: Path, timeout: float = 60) -> bool:
+    """Wait until the file exists and has stopped growing."""
+    deadline = time.monotonic() + timeout
+    last = -1
+    while time.monotonic() < deadline:
+        size = path.stat().st_size if path.exists() else -1
+        if size > 0 and size == last:
+            return True
+        last = size
+        time.sleep(0.5)
+    return False
+
+
 def print_to_pdf(browser: str, url: str, out: Path) -> None:
-    with tempfile.TemporaryDirectory() as profile:
+    # On Windows the msedge.exe launcher can exit (with code 0) before the browser
+    # process it starts has written the PDF, and that process can still hold files
+    # in the profile folder for a moment after. So wait for the PDF itself, and
+    # remove the throwaway profile without failing on files still in use.
+    profile = tempfile.mkdtemp(prefix="resume-pdf-profile-")
+    try:
         cmd = [
             browser,
             "--headless=new",
@@ -62,6 +81,9 @@ def print_to_pdf(browser: str, url: str, out: Path) -> None:
             url,
         ]
         subprocess.run(cmd, check=True, timeout=120, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        wait_for_file(out)
+    finally:
+        shutil.rmtree(profile, ignore_errors=True)
     if not out.exists() or out.stat().st_size == 0:
         sys.exit(f"The browser did not write {out}. Is {url} reachable?")
 
@@ -86,11 +108,14 @@ def main() -> None:
     args = parser.parse_args()
 
     out = Path(args.out).resolve()
-    with tempfile.TemporaryDirectory() as tmp:
+    tmp = tempfile.mkdtemp(prefix="resume-pdf-")
+    try:
         tmp_pdf = Path(tmp) / "resume.pdf"
         print_to_pdf(find_browser(), args.url, tmp_pdf)
         pages = set_metadata(tmp_pdf)
         shutil.copyfile(tmp_pdf, out)
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
     print(f"Wrote {out} ({pages} page{'s' if pages != 1 else ''}, {out.stat().st_size // 1024} KB)")
     if pages > 2:
         print("Warning: the resume is longer than two pages. Shorten resume_pdf entries in _data/resume.yml.")

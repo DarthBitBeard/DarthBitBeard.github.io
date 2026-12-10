@@ -130,8 +130,10 @@
           {%- endfor %}
         </div>
         <div class="about-stats">
+          {%- assign cert_count = r.certifications | size %}
           {%- for s in r.stats %}
-          <div class="stat-tile spot reveal"><p class="stat-num" data-count="{{ s.value }}">{{ s.value }}</p><p>{{ s.text }}</p></div>
+          {%- assign sv = s.value | replace: "[certifications]", cert_count %}
+          <div class="stat-tile spot reveal"><p class="stat-num" data-count="{{ sv }}">{{ sv }}</p><p>{{ s.text }}</p></div>
           {%- endfor %}
         </div>
       </div>
