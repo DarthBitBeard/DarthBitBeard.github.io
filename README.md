@@ -6,7 +6,7 @@ Built with HTML and CSS, plus small JavaScript files for scroll effects, the mob
 
 ## How to update
 
-- **Content** (certs, jobs, projects, the "Now" strip, skills): edit `_data/resume.yml` and commit. Both skins, the classic `index.html` and the hidden `casefile.html`, render from that one file. Volunteering entries show after the projects in the same Projects section; add `hidden: true` to one to keep it in the file but off the site. On the Classic skin, certs marked `highlight: true` show first and the rest sit behind a "Show all" button. `person.about` is written in the first person; the Case File dossier uses `about_casefile` instead, written about the subject.
+- **Content** (certs, jobs, projects, the "Now" strip, skills): edit `_data/resume.yml` and commit. Both skins, the classic `index.html` and the hidden `casefile.html`, render from that one file. Volunteering entries show after the projects in the same Projects section; add `hidden: true` to one to keep it in the file but off the site. On the Classic skin, certs marked `highlight: true` show first and the rest sit behind a "Show all" button.
 - **Classic skin layout and styling**: `index.html` and `styles.css`.
 - **Case File skin layout and styling**: `casefile.html` and `casefile.css`.
 - **Skin-switch transition**: `_includes/skin-transition.html` (markup), `skin-transition.css` and `skin-transition.js`. The exit sequence plays on the page being left; the page being opened plays a matching arrival sequence, so the page change happens behind identical screens. Any click or key skips it, and it is skipped entirely for visitors who prefer reduced motion.
