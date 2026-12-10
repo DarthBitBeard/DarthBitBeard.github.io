@@ -225,7 +225,7 @@ html.nav-pill-ready .nav-links a.active { background: transparent; }
 .nav.menu-open .menu-icon::after { transform: translateY(-6px) rotate(-45deg); }
 
 /* ---------- Hero ---------- */
-.hero { position: relative; padding: 96px 0 72px; overflow: hidden; isolation: isolate; }
+.hero { position: relative; padding: 96px 0 104px; overflow: hidden; isolation: isolate; }
 .hero-bg { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
 .hero-grid {
   position: absolute;
