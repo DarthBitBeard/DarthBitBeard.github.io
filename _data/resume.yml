@@ -23,6 +23,7 @@ person:
     - "Outside the day job, runs a high availability home lab behind a redundant OPNsense firewall cluster with DNS filtering and automated disaster recovery, built Lantern, an open source local-first network scanner, and operates a live defensive honeypot. Also leads Team SpringHill_Folders, a distributed computing team supporting protein folding research."
     - "Focused on vulnerability management, identity and access, and detection work that holds up in production, not just in a lab."
 
+# The hero also adds a "N Microsoft Applied Skills" pill, counted from the certifications below.
 hero_pills:
   - "CompTIA CySA+"
   - "CompTIA Security+"
