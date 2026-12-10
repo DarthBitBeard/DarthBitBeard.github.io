@@ -142,12 +142,41 @@
     kicker.appendChild(button);
   });
 
-  /* ---------- Filter certifications by issuer ---------- */
+  /* ---------- Certifications: highlighted set, "Show all", issuer filter ----------
+     Certs marked highlight in _data/resume.yml show first; the rest wait behind
+     "Show all". Picking an issuer shows every cert from that issuer. Without
+     JavaScript every cert is shown. */
   var certGrid = document.querySelector(".cert-grid");
   if (certGrid) {
     var certCards = [].slice.call(certGrid.querySelectorAll(".cert-card"));
     var issuerCounts = {};
     var issuers = [];
+    var activeIssuer = "";
+    var certsExpanded = false;
+    var highlightCount = certGrid.querySelectorAll(".cert-card[data-highlight]").length;
+    var collapsible = highlightCount > 0 && highlightCount < certCards.length;
+    var moreBtn = null;
+    var filterStatus = document.createElement("p");
+    filterStatus.className = "sr-only";
+    filterStatus.setAttribute("aria-live", "polite");
+    certGrid.parentNode.insertBefore(filterStatus, certGrid);
+    var plural = function (n) { return n + (n === 1 ? " certification" : " certifications"); };
+    var applyCerts = function () {
+      var shown = 0;
+      certCards.forEach(function (card) {
+        var match = activeIssuer
+          ? card.getAttribute("data-issuer") === activeIssuer
+          : (certsExpanded || !collapsible || card.hasAttribute("data-highlight"));
+        card.hidden = !match;
+        if (match) { shown += 1; card.classList.add("visible"); }
+      });
+      if (moreBtn) {
+        moreBtn.parentNode.hidden = !!activeIssuer;
+        moreBtn.setAttribute("aria-expanded", certsExpanded ? "true" : "false");
+        moreBtn.firstChild.textContent = certsExpanded ? "Show fewer" : "Show all " + certCards.length + " certifications";
+      }
+      return shown;
+    };
     certCards.forEach(function (card) {
       var tag = card.querySelector(".issuer");
       var issuer = tag ? tag.textContent.trim() : "Other";
@@ -155,15 +184,41 @@
       if (!issuerCounts[issuer]) { issuerCounts[issuer] = 0; issuers.push(issuer); }
       issuerCounts[issuer] += 1;
     });
+    if (collapsible) {
+      if (!certGrid.id) { certGrid.id = "certGrid"; }
+      var moreRow = document.createElement("div");
+      moreRow.className = "cert-more";
+      moreBtn = document.createElement("button");
+      moreBtn.type = "button";
+      moreBtn.className = "btn btn-ghost";
+      moreBtn.setAttribute("aria-controls", certGrid.id);
+      moreBtn.appendChild(document.createTextNode(""));
+      var moreIcon = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+      moreIcon.setAttribute("class", "i");
+      moreIcon.setAttribute("aria-hidden", "true");
+      var moreUse = document.createElementNS("http://www.w3.org/2000/svg", "use");
+      moreUse.setAttribute("href", "#i-arrow");
+      moreIcon.appendChild(moreUse);
+      moreBtn.appendChild(moreIcon);
+      moreRow.appendChild(moreBtn);
+      certGrid.parentNode.insertBefore(moreRow, certGrid.nextSibling);
+      moreBtn.addEventListener("click", function () {
+        var before = moreBtn.getBoundingClientRect().top;
+        certsExpanded = !certsExpanded;
+        var shown = applyCerts();
+        /* When collapsing, keep the button where it was on screen instead of
+           leaving the visitor far below the shortened grid. */
+        if (!certsExpanded) { window.scrollBy(0, moreBtn.getBoundingClientRect().top - before); }
+        filterStatus.textContent = certsExpanded ? "Showing all " + plural(shown) : "Showing " + shown + " highlighted certifications";
+      });
+      applyCerts();
+    }
     if (issuers.length > 1) {
       issuers.sort(function (a, b) { return issuerCounts[b] - issuerCounts[a] || a.localeCompare(b); });
       var filterBar = document.createElement("div");
       filterBar.className = "cert-filter";
       filterBar.setAttribute("role", "group");
       filterBar.setAttribute("aria-label", "Filter certifications by issuer");
-      var filterStatus = document.createElement("p");
-      filterStatus.className = "sr-only";
-      filterStatus.setAttribute("aria-live", "polite");
       var chips = [];
       var addChip = function (label, value, count) {
         var chip = document.createElement("button");
@@ -177,22 +232,17 @@
         num.textContent = count;
         chip.appendChild(num);
         chip.addEventListener("click", function () {
-          var shown = 0;
           chips.forEach(function (c) { c.setAttribute("aria-pressed", c === chip ? "true" : "false"); });
-          certCards.forEach(function (card) {
-            var match = value === "" || card.getAttribute("data-issuer") === value;
-            card.hidden = !match;
-            if (match) { shown += 1; card.classList.add("visible"); }
-          });
-          filterStatus.textContent = "Showing " + shown + (shown === 1 ? " certification" : " certifications") + (value ? " from " + value : "");
+          activeIssuer = value;
+          var shown = applyCerts();
+          filterStatus.textContent = "Showing " + plural(shown) + (value ? " from " + value : "");
         });
         chips.push(chip);
         filterBar.appendChild(chip);
       };
       addChip("All", "", certCards.length);
       issuers.forEach(function (issuer) { addChip(issuer, issuer, issuerCounts[issuer]); });
-      certGrid.parentNode.insertBefore(filterBar, certGrid);
-      certGrid.parentNode.insertBefore(filterStatus, certGrid);
+      certGrid.parentNode.insertBefore(filterBar, filterStatus);
     }
   }
 

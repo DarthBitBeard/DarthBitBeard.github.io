@@ -49,7 +49,7 @@ now:
       text: "Passed the CompTIA CySA+ (CS0-004) exam on October 31, 2026. Next on the ladder: SC-300."
     - title: "Honeypot live"
       date: 2026-10-30
-      text: "Deployed October 28, 2026, on Oracle Cloud Always Free. T-Pot logged 149,551 attacks in 24 hours as of October 30, 2026, about 3,660 in the last hour. See the live dashboard in Security Projects below."
+      text: "Deployed October 28, 2026, on Oracle Cloud Always Free. T-Pot logged 149,551 attacks in 24 hours as of October 30, 2026, about 3,660 in the last hour. See the live dashboard in Projects below."
       text_casefile: "Deployed October 28, 2026, on Oracle Cloud Always Free. T-Pot logged 149,551 attacks in 24 hours as of October 30, 2026, about 3,660 in the last hour. See the live dashboard on the Evidence Board below."
 
 # Skills ticker on the Classic skin.
@@ -98,9 +98,12 @@ timeline:
     event: "A+ PASSED"
 
 # new_until: the "New" badge hides itself after this date (YYYY-MM-DD).
+# highlight: true shows the cert before "Show all" is clicked (Classic skin). Aim for a count that fills
+# full rows: the feature card takes two cells, so 8 highlighted certs fill three rows of three.
 # issuer_short: optional label for the issuer tag; defaults to the issuer's first word.
 certifications:
   - name: "CompTIA CySA+ (CS0-004)"
+    highlight: true
     detail: "Oct 2026, expires Oct 2029"
     feature: true
     new_until: "2027-01-31"
@@ -108,16 +111,19 @@ certifications:
     verify_url: "https://www.credly.com/badges/6f017276-ee83-465f-86f4-5b300eeb3a56/linked_in_profile"
     verify_label: "Verify on Credly"
   - name: "CompTIA Security+ ce"
+    highlight: true
     detail: "Oct 2026, expires Oct 2029"
     issuer: "CompTIA"
     verify_url: "https://www.credly.com/badges/88ded576-ed7d-4979-b102-b940218d5db2/linked_in_profile"
     verify_label: "Verify on Credly"
   - name: "CompTIA Secure Infrastructure Specialist, CSIS"
+    highlight: true
     detail: "Stackable, Oct 2026"
     issuer: "CompTIA"
     verify_url: "https://www.credly.com/badges/53ce50cb-7cde-4eb6-b8df-b78b2a895c7f/linked_in_profile"
     verify_label: "Verify on Credly"
   - name: "CompTIA Security Analytics Professional, CSAP"
+    highlight: true
     detail: "Stackable, Oct 2026"
     issuer: "CompTIA"
     verify_url: "https://www.credly.com/badges/20da98ca-8a11-4c26-a546-08fce2b329af/linked_in_profile"
@@ -138,16 +144,19 @@ certifications:
     verify_url: "https://www.credly.com/badges/cf4e545c-909b-48a6-8d90-5e27f2e277e6/linked_in_profile"
     verify_label: "Verify on Credly"
   - name: "ISC2 Certified in Cybersecurity, CC"
+    highlight: true
     detail: "May 2026"
     issuer: "ISC2"
     verify_url: "https://www.credly.com/badges/328af478-9442-4b57-be4e-05743939171c/linked_in_profile"
     verify_label: "Verify on Credly"
   - name: "Microsoft Certified: Azure Fundamentals"
+    highlight: true
     detail: "Dec 2023"
     issuer: "Microsoft"
     verify_url: "https://learn.microsoft.com/api/credentials/share/en-us/LandonBeard-8983/A54D0743CBA4A82B?sharingId"
     verify_label: "Verify on Microsoft Learn"
   - name: "Microsoft Applied Skills: Secure Azure services and workloads with Microsoft Defender for Cloud regulatory compliance controls"
+    highlight: true
     detail: "Nov 2026"
     new_until: "2027-02-28"
     issuer: "Microsoft"
@@ -160,6 +169,7 @@ certifications:
     verify_url: "https://learn.microsoft.com/api/credentials/share/en-us/LandonBeard-8983/55E92C4FCCA50679?sharingId"
     verify_label: "Verify on Microsoft Learn"
   - name: "Microsoft Applied Skills: Get started with identities and access using Microsoft Entra"
+    highlight: true
     detail: "Dec 2026"
     new_until: "2027-03-31"
     issuer: "Microsoft"
@@ -274,6 +284,7 @@ projects:
     link_url: "https://github.com/DarthBitBeard/Lantern"
     link_label: "View Lantern on GitHub"
 
+# Shown after the projects, in the same Projects grid (Evidence board on the Case File skin).
 # hidden: true keeps an entry in this file but off the site.
 volunteering:
   - eyebrow: "Volunteer Leadership"

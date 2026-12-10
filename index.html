@@ -43,7 +43,6 @@
       <a href="#certifications">Certifications</a>
       <a href="#experience">Experience</a>
       <a href="#projects">Projects</a>
-      <a href="#volunteering">Volunteering</a>
       <a href="#skills">Skills</a>
       <a class="nav-links-mobile" href="mailto:{{ p.email }}">Email me</a>
     </div>
@@ -147,7 +146,7 @@
         {%- assign issuer_label = c.issuer | split: ' ' | first %}
         {%- if c.issuer_short %}{% assign issuer_label = c.issuer_short %}{% endif %}
         {%- assign issuer_key = issuer_label | downcase | split: ' ' | first %}
-        <article class="cert-card spot{% if c.feature %} cert-feature{% endif %}{% if c.verify_url %} cert-linked{% endif %} reveal">
+        <article class="cert-card spot{% if c.feature %} cert-feature{% endif %}{% if c.verify_url %} cert-linked{% endif %} reveal"{% if c.highlight %} data-highlight{% endif %}>
           <div class="cert-top"><span class="issuer issuer--{{ issuer_key }}">{{ issuer_label }}</span>{% if c.new_until and c.new_until > today %}<span class="cert-badge" data-new-until="{{ c.new_until }}">New</span>{% endif %}</div>
           <h3>{{ c.name }}</h3>
           <p>{{ c.detail }}</p>
@@ -193,12 +192,14 @@
     <div class="dark-band-bg" aria-hidden="true"></div>
     <div class="wrap">
       <div class="section-head reveal">
-        <p class="kicker"><span>04</span>Security Projects</p>
+        <p class="kicker"><span>04</span>Projects</p>
         <h2>Hands-on security work</h2>
-        <p class="section-intro">Built and run outside the day job: a high availability home lab, hands-on offensive security practice, an open source defensive scanner, and a live defensive honeypot.</p>
+        <p class="section-intro">Built and run outside the day job: a high availability home lab, hands-on offensive security practice, an open source defensive scanner, and a live defensive honeypot, plus volunteer leadership of a Folding@Home research team.</p>
       </div>
       <div class="bento">
-        {%- for proj in r.projects %}
+        {%- assign shown_vol = r.volunteering | where_exp: "v", "v.hidden != true" %}
+        {%- assign bento_items = r.projects | concat: shown_vol %}
+        {%- for proj in bento_items %}
         <article class="project spot{% if forloop.first %} project-feature{% endif %} reveal">
           <div class="project-head">
             <span class="project-icon" aria-hidden="true"><svg class="i"><use href="#i-{{ proj.icon }}"/></svg></span>
@@ -225,46 +226,10 @@
     </div>
   </section>
 
-  <section class="section band" id="volunteering">
-    <div class="wrap">
-      <div class="section-head reveal">
-        <p class="kicker"><span>05</span>Volunteering</p>
-        <h2>Outside the day job</h2>
-        <p class="section-intro">Leading a distributed computing team that donates compute to protein folding research.</p>
-      </div>
-      <div class="volunteer-grid">
-        {%- for vol in r.volunteering %}
-        {%- if vol.hidden %}{% continue %}{% endif %}
-        <article class="project project-light spot reveal">
-          <div class="project-head">
-            <span class="project-icon" aria-hidden="true"><svg class="i"><use href="#i-{{ vol.icon }}"/></svg></span>
-            <p class="project-eyebrow">{{ vol.eyebrow }}</p>
-          </div>
-          <h3>{{ vol.title }}</h3>
-          <ul class="tags" aria-label="Details">
-            {%- assign tags = vol.meta | split: ' | ' %}
-            {%- for t in tags %}
-            <li>{{ t }}</li>
-            {%- endfor %}
-          </ul>
-          <ul class="project-points">
-            {%- for b in vol.bullets %}
-            <li>{{ b }}</li>
-            {%- endfor %}
-          </ul>
-          {%- if vol.link_url %}
-          <a class="project-link" href="{{ vol.link_url }}" target="_blank" rel="noopener">{{ vol.link_label }}<svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg><span class="sr-only"> (opens in a new tab)</span></a>
-          {%- endif %}
-        </article>
-        {%- endfor %}
-      </div>
-    </div>
-  </section>
-
   <section class="section" id="skills">
     <div class="wrap">
       <div class="section-head reveal">
-        <p class="kicker"><span>06</span>Skills and Education</p>
+        <p class="kicker"><span>05</span>Skills and Education</p>
         <h2>The toolkit</h2>
       </div>
       <div class="skill-grid">
@@ -295,7 +260,7 @@
     <div class="wrap">
       <div class="contact-card reveal">
         <div class="contact-glow" aria-hidden="true"></div>
-        <p class="kicker kicker--light"><span>07</span>Contact</p>
+        <p class="kicker kicker--light"><span>06</span>Contact</p>
         <h2>Let's talk security</h2>
         <p>For IT and cybersecurity roles, or to talk through a project, email is the fastest way to reach me.</p>
         <div class="contact-email-row">
@@ -328,8 +293,7 @@
             <li><a href="#about">About</a></li>
             <li><a href="#certifications">Certifications</a></li>
             <li><a href="#experience">Experience</a></li>
-            <li><a href="#projects">Security Projects</a></li>
-            <li><a href="#volunteering">Volunteering</a></li>
+            <li><a href="#projects">Projects</a></li>
             <li><a href="#skills">Skills</a></li>
             <li><a href="#contact">Contact</a></li>
           </ul>
