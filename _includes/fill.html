@@ -1,0 +1,7 @@
+{%- comment -%}
+Prints include.text with its [placeholders] filled in. They are listed at the
+top of _data/resume.yml.
+{%- endcomment -%}
+{%- include honeypot.html -%}
+{%- assign fill_certs = site.data.resume.certifications | size -%}
+{{- include.text | replace: "[certifications]", fill_certs | replace: "[honeypot_total]", hp.total | replace: "[honeypot_short]", hp.short | replace: "[honeypot_attackers]", hp.attackers | replace: "[honeypot_countries]", hp.countries | replace: "[honeypot_date]", hp.as_of -}}

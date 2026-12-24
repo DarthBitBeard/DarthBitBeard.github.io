@@ -1,4 +1,6 @@
 _site/
+# Written by tools/update_honeypot.py on every build
+_data/honeypot.json
 .jekyll-cache/
 .jekyll-metadata
 .claude/

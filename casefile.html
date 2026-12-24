@@ -111,7 +111,7 @@ noindex: true
       <h2 class="section-label reveal">Active cases // {{ r.now.items.size | prepend: '0' | slice: -2, 2 }} open // as of <time datetime="{{ r.now.as_of | date: '%Y-%m-%d' }}">{{ r.now.as_of | date: '%b %Y' | upcase }}</time></h2>
       <div class="now-grid">
         {%- for item in r.now.items %}
-        <article class="now-item reveal"><p class="case-no">CASE {{ forloop.index | prepend: '0' | slice: -2, 2 }} // <time datetime="{{ item.date | date: '%Y-%m-%d' }}">{{ item.date | date: '%Y-%m-%d' }}</time></p><h3>{{ item.title }}</h3><p>{{ item.text_casefile | default: item.text }}</p></article>
+        <article class="now-item reveal"><p class="case-no">CASE {{ forloop.index | prepend: '0' | slice: -2, 2 }} // <time datetime="{{ item.date | date: '%Y-%m-%d' }}">{{ item.date | date: '%Y-%m-%d' }}</time></p><h3>{{ item.title }}</h3>{% assign now_text = item.text_casefile | default: item.text %}<p>{% include fill.html text=now_text %}</p></article>
         {%- endfor %}
       </div>
     </div>
@@ -139,10 +139,8 @@ noindex: true
           <p>{{ para }}</p>
           {%- endfor %}
           <div class="about-stats">
-            {%- assign cert_count = r.certifications | size %}
             {%- for s in r.stats %}
-            {%- assign sv = s.value | replace: "[certifications]", cert_count %}
-            <p><b>{{ sv }}</b> {{ s.text }}</p>
+            <p><b>{% include fill.html text=s.value %}</b> {% include fill.html text=s.text %}</p>
             {%- endfor %}
           </div>
         </div>
@@ -218,8 +216,8 @@ noindex: true
             {%- for b in proj.bullets %}
             <li>{{ b }}</li>
             {%- endfor %}
-            {%- if proj.figures %}
-            <li>{{ proj.figures.text }}</li>
+            {%- if proj.honeypot_figures %}
+            <li>{% include fill.html text=proj.honeypot_figures %} Countries by <a href="https://db-ip.com" target="_blank" rel="noopener">DB-IP<span class="sr-only"> (opens in a new tab)</span></a>.</li>
             {%- endif %}
           </ul>
           {%- if proj.link_url %}
