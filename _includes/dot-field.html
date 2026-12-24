@@ -1,0 +1,17 @@
+{%- comment -%}
+A field of dots standing for a count: one dot for every include.per_dot in
+include.total ("402,862"), include.cols dots to a row. Drawn from the data, so a
+new total redraws it. include.id keeps pattern ids unique on the page.
+{%- endcomment -%}
+{%- assign df_dots = include.total | remove: "," | plus: 0 | divided_by: include.per_dot | round -%}
+{%- assign df_rows = df_dots | divided_by: include.cols -%}
+{%- assign df_rest = df_dots | modulo: include.cols -%}
+{%- assign df_height = df_rows -%}
+{%- if df_rest > 0 %}{% assign df_height = df_rows | plus: 1 %}{% endif -%}
+<svg class="dot-field dot-field--{{ include.id }}" viewBox="0 0 {{ include.cols | times: 10 }} {{ df_height | times: 10 }}" aria-hidden="true" focusable="false">
+  <defs><pattern id="dots-{{ include.id }}" width="10" height="10" patternUnits="userSpaceOnUse"><circle cx="5" cy="5" r="{{ include.r }}"/></pattern></defs>
+  <rect width="{{ include.cols | times: 10 }}" height="{{ df_rows | times: 10 }}" fill="url(#dots-{{ include.id }})"/>
+  {%- if df_rest > 0 %}
+  <rect y="{{ df_rows | times: 10 }}" width="{{ df_rest | times: 10 }}" height="10" fill="url(#dots-{{ include.id }})"/>
+  {%- endif %}
+</svg>
