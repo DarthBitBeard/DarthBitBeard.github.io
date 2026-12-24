@@ -111,7 +111,7 @@
       </div>
       <div class="now-grid">
         {%- for item in r.now.items %}
-        <article class="now-item reveal"><p class="now-date"><time datetime="{{ item.date | date: '%Y-%m-%d' }}">{{ item.date | date: '%b %-d, %Y' }}</time></p><h3>{{ item.title }}</h3><p>{{ item.text }}</p></article>
+        <article class="now-item reveal"><p class="now-date"><time datetime="{{ item.date | date: '%Y-%m-%d' }}">{{ item.date | date: '%b %-d, %Y' }}</time></p><h3>{{ item.title }}</h3><p>{% include fill.html text=item.text %}</p></article>
         {%- endfor %}
       </div>
     </div>
@@ -130,10 +130,9 @@
           {%- endfor %}
         </div>
         <div class="about-stats">
-          {%- assign cert_count = r.certifications | size %}
           {%- for s in r.stats %}
-          {%- assign sv = s.value | replace: "[certifications]", cert_count %}
-          <div class="stat-tile spot reveal"><p class="stat-num" data-count="{{ sv }}">{{ sv }}</p><p>{{ s.text }}</p></div>
+          {%- capture sv %}{% include fill.html text=s.value %}{% endcapture %}
+          <div class="stat-tile spot reveal"><p class="stat-num" data-count="{{ sv }}">{{ sv }}</p><p>{% include fill.html text=s.text %}</p></div>
           {%- endfor %}
         </div>
       </div>
@@ -223,18 +222,17 @@
             <li>{{ t }}</li>
             {%- endfor %}
           </ul>
-          {%- if lead.figures %}
-          {%- assign f = lead.figures %}
+          {%- if lead.honeypot_figures %}
+          {%- include honeypot.html %}
           <figure class="viz attack-scale reveal">
             <div class="viz-figures">
-              <p class="viz-total"><strong data-count="{{ f.total }}">{{ f.total }}</strong> <span>{{ f.label }}</span></p>
-              {%- for o in f.others %}
-              <p class="viz-other"><strong data-count="{{ o.value }}">{{ o.value }}</strong> <span>{{ o.label }}</span></p>
-              {%- endfor %}
+              <p class="viz-total"><strong data-count="{{ hp.total }}">{{ hp.total }}</strong> <span>attacks in 24 hours</span></p>
+              <p class="viz-other"><strong data-count="{{ hp.attackers }}">{{ hp.attackers }}</strong> <span>unique attackers</span></p>
+              <p class="viz-other"><strong data-count="{{ hp.countries }}">{{ hp.countries }}</strong> <span>countries</span></p>
             </div>
-            {% include dot-field.html id="wide" total=f.total per_dot=f.per_dot cols=160 r="2.8" %}
-            {% include dot-field.html id="narrow" total=f.total per_dot=f.per_dot cols=72 r="3" %}
-            <figcaption>Each dot is {{ f.per_dot }} attacks, as of {{ f.as_of }}</figcaption>
+            {% include dot-field.html id="wide" total=hp.total per_dot=hp.per_dot cols=160 r="2.8" %}
+            {% include dot-field.html id="narrow" total=hp.total per_dot=hp.per_dot cols=72 r="3" %}
+            <figcaption>Each dot is {{ hp.per_dot }} attacks, as of {{ hp.as_of }}. Countries by <a href="https://db-ip.com" target="_blank" rel="noopener">DB-IP<span class="sr-only"> (opens in a new tab)</span></a>.</figcaption>
           </figure>
           {%- endif %}
           <ul class="project-points">

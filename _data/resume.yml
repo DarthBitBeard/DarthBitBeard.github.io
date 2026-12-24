@@ -3,6 +3,14 @@
 # this file, so an update here shows up on both pages.
 #
 # Text fields are inserted as HTML, so write "&amp;" for an ampersand.
+#
+# Placeholders for the stats, the "Now" strip and a project's figures:
+#   [certifications]      how many certifications are listed below
+#   [honeypot_total]      attacks in 24 hours, like 402,862
+#   [honeypot_short]      the same, rounded down, like 400K+
+#   [honeypot_attackers]  unique attackers in 24 hours
+#   [honeypot_countries]  countries in 24 hours
+#   [honeypot_date]       the day the figures are from
 
 person:
   name: "Landon Beard"
@@ -35,14 +43,25 @@ hero_pills:
   - "ISC2 Certified in Cybersecurity"
   - "Microsoft Azure Fundamentals"
 
+# The honeypot's figures. The daily build replaces them with that day's from the
+# live dashboard (tools/update_honeypot.py). These typed ones only show when it
+# could not be read during a build. The dot field draws one dot for every per_dot
+# attacks. The resume (resume_bullets below) keeps its own dated figure.
+honeypot:
+  total: "402,862"
+  short: "400K+"
+  attackers: "834"
+  countries: "60"
+  as_of: "December 10, 2026"
+  per_dot: 100
+
 # Keep each value short (it sits beside its text on phones) and put exact
 # figures and their dates in the text. Values count up as they scroll into view.
-# "[certifications]" in a value becomes the number of certifications below.
 stats:
   - value: "[certifications]"
     text: "Certifications, including CompTIA CySA+ and Security+, ISC2 CC, and Microsoft Azure"
-  - value: "400K+"
-    text: "Attacks on my live honeypot in 24 hours: 402,862 as of December 10, 2026"
+  - value: "[honeypot_short]"
+    text: "Attacks on my live honeypot in 24 hours: [honeypot_total] as of [honeypot_date]"
   - value: "3+ yrs"
     text: "At Stan Weaver, from IT Specialist to IT Specialist II, in Tampa, FL"
   - value: "228M+"
@@ -60,8 +79,8 @@ now:
       text: "Passed the CompTIA CySA+ (CS0-004) exam on October 31, 2026. Next on the ladder: SC-300."
     - title: "Honeypot live"
       date: 2026-10-30
-      text: "Deployed October 28, 2026, on Oracle Cloud Always Free. T-Pot logged 149,551 attacks in 24 hours as of October 30, 2026, about 3,660 in the last hour. See the live dashboard in Projects below."
-      text_casefile: "Deployed October 28, 2026, on Oracle Cloud Always Free. T-Pot logged 149,551 attacks in 24 hours as of October 30, 2026, about 3,660 in the last hour. See the live dashboard on the Evidence Board below."
+      text: "Deployed October 28, 2026, on Oracle Cloud Always Free. T-Pot logged [honeypot_total] attacks in 24 hours as of [honeypot_date]. See the live dashboard in Projects below."
+      text_casefile: "Deployed October 28, 2026, on Oracle Cloud Always Free. T-Pot logged [honeypot_total] attacks in 24 hours as of [honeypot_date]. See the live dashboard on the Evidence Board below."
 
 # Skills ticker on the Classic skin.
 ticker_skills:
@@ -258,9 +277,9 @@ jobs:
           - "Operated and maintained live video production equipment for weekly services and events across six-plus years."
           - "Troubleshot AV issues in real time during live productions."
 
-# feature: true puts one project in the wide card at the top of the Classic skin's Projects section. Its
-# figures draw the dot field there: one dot for every per_dot counted in total. The Case File skin
-# shows figures.text as a bullet instead, so update the numbers in both places.
+# feature: true puts one project in the wide card at the top of the Classic skin's Projects section.
+# honeypot_figures adds the honeypot's numbers and dot field to that card. The Case File skin shows
+# that text as a bullet instead.
 # flags draws the capture-the-flag board on a project's card, and visual: failover the firewall
 # animation (both Classic skin only; the bullets say the same for everyone else).
 projects:
@@ -284,17 +303,7 @@ projects:
       - "Deployed a T-Pot honeypot on an isolated Oracle Cloud Always Free virtual machine, with only decoy services exposed to the internet."
       - "Collects real SSH, SQL, SIP, and HTTP attack telemetry through Cowrie, Dionaea, Sentrypeer, and Tanner, with an attack map showing source countries and service types."
       - "The public dashboard shows live counts and trends, along with attacker IP addresses, locations, and the credentials they tried."
-    figures:
-      text: "Logged 402,862 attacks from 834 unique attackers in 60 countries in 24 hours as of December 10, 2026."
-      total: "402,862"
-      label: "attacks in 24 hours"
-      per_dot: 100
-      as_of: "December 10, 2026"
-      others:
-        - value: "834"
-          label: "unique attackers"
-        - value: "60"
-          label: "countries"
+    honeypot_figures: "Logged [honeypot_total] attacks from [honeypot_attackers] unique attackers in [honeypot_countries] countries in 24 hours as of [honeypot_date]."
     link_url: "https://threat.beardlab.us/display"
     link_label: "View the live attack dashboard"
   - eyebrow: "Offensive Security Practice"

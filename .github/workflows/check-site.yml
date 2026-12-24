@@ -21,6 +21,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      # Same step as the daily build. The typed figures are used if it fails.
+      - name: Read today's honeypot figures
+        run: python3 tools/update_honeypot.py
+        continue-on-error: true
+
       - name: Build with Jekyll (same builder as GitHub Pages)
         uses: actions/jekyll-build-pages@v1
         with:
@@ -34,6 +39,9 @@ jobs:
           done
           if grep -R --include='*.html' -l '{{\|{%' _site; then
             echo "::error::Unrendered Liquid tags found in the built HTML"; exit 1
+          fi
+          if grep -R --include='*.html' -lE '\[(certifications|honeypot_[a-z]+)\]' _site; then
+            echo "::error::A placeholder from _data/resume.yml was not filled in"; exit 1
           fi
 
       - name: Check links and images

@@ -1,0 +1,6 @@
+{%- comment -%}
+Sets hp, the honeypot's figures: the daily ones when the build could read the
+dashboard (_data/honeypot.json, written by tools/update_honeypot.py), and
+otherwise the typed ones under "honeypot" in _data/resume.yml.
+{%- endcomment -%}
+{%- assign hp = site.data.honeypot | default: site.data.resume.honeypot -%}

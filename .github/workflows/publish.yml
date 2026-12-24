@@ -1,0 +1,58 @@
+name: Publish site
+
+# Builds the site and publishes it to GitHub Pages: on every push to main, and
+# once a day so the honeypot's figures stay current. Needs the repository's
+# Settings > Pages > Source to be "GitHub Actions".
+#
+# If the dashboard can't be read, the daily run stops there and yesterday's page
+# stays up. A push still publishes, with the typed figures in _data/resume.yml.
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "41 11 * * *" # daily, early morning in Florida
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Read today's honeypot figures
+        run: python3 tools/update_honeypot.py
+        continue-on-error: ${{ github.event_name != 'schedule' }}
+
+      - name: Build with Jekyll
+        uses: actions/jekyll-build-pages@v1
+        with:
+          source: ./
+          destination: ./_site
+
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: ./_site
+          include-hidden-files: true # .well-known/security.txt
+
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5
