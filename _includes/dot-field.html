@@ -1,0 +1,34 @@
+{%- comment -%}
+A field of dots standing for a count: one dot for every include.per_dot in
+include.total ("402,862"), include.cols dots to a row. Drawn from the data, so a
+new total redraws it. include.id keeps the SVG ids unique on the page.
+The dots are a mask; what shows through it is a gradient, the light that sweeps
+across, and the glow that follows the mouse (styles.css and script.js).
+{%- endcomment -%}
+{%- assign df_dots = include.total | remove: "," | plus: 0 | divided_by: include.per_dot | round -%}
+{%- assign df_rows = df_dots | divided_by: include.cols -%}
+{%- assign df_rest = df_dots | modulo: include.cols -%}
+{%- assign df_lines = df_rows -%}
+{%- if df_rest > 0 %}{% assign df_lines = df_rows | plus: 1 %}{% endif -%}
+{%- assign df_w = include.cols | times: 10 -%}
+{%- assign df_h = df_lines | times: 10 -%}
+<svg class="dot-field dot-field--{{ include.id }}" viewBox="0 0 {{ df_w }} {{ df_h }}" aria-hidden="true" focusable="false">
+  <defs>
+    <pattern id="dots-{{ include.id }}" width="10" height="10" patternUnits="userSpaceOnUse"><circle cx="5" cy="5" r="{{ include.r }}" fill="#fff"/></pattern>
+    <mask id="dots-{{ include.id }}-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="{{ df_w }}" height="{{ df_h }}">
+      <rect width="{{ df_w }}" height="{{ df_rows | times: 10 }}" fill="url(#dots-{{ include.id }})"/>
+      {%- if df_rest > 0 %}
+      <rect y="{{ df_rows | times: 10 }}" width="{{ df_rest | times: 10 }}" height="10" fill="url(#dots-{{ include.id }})"/>
+      {%- endif %}
+    </mask>
+    <linearGradient id="dots-{{ include.id }}-fill" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#38bdf8"/><stop offset="0.5" stop-color="#4da3ff"/><stop offset="1" stop-color="#8b8cf8"/></linearGradient>
+    <linearGradient id="dots-{{ include.id }}-sweep"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="0.8" stop-color="#e0f2fe" stop-opacity="0.95"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+    <radialGradient id="dots-{{ include.id }}-glow"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+  </defs>
+  <g mask="url(#dots-{{ include.id }}-mask)">
+    <rect class="dot-dim" width="{{ df_w }}" height="{{ df_h }}" fill="url(#dots-{{ include.id }}-fill)"/>
+    <rect class="dot-lit" width="{{ df_w }}" height="{{ df_h }}" fill="url(#dots-{{ include.id }}-fill)"/>
+    <rect class="dot-sweep" width="{{ df_w | divided_by: 5 }}" height="{{ df_h }}" fill="url(#dots-{{ include.id }}-sweep)"/>
+    <circle class="dot-glow" r="130" fill="url(#dots-{{ include.id }}-glow)"/>
+  </g>
+</svg>
