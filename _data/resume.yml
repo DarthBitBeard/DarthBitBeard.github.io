@@ -16,8 +16,7 @@ person:
   github: "https://github.com/DarthBitBeard"
   resume_pdf: "Landon_Beard_Resume.pdf"
   tagline: "A decade of technical experience, from corporate IT support to live production technology. Calm under pressure, clear with non-technical users, and methodical about root cause."
-  # The line under the name at the top of the Classic skin.
-  headline: "IT Specialist II, focused on security, automation, and infrastructure that stays up"
+  photo_caption: "IT Specialist II, focused on security, automation, and infrastructure that stays up."
   # One paragraph per item, in the first person. The certifications have their
   # own section, so they are not listed here.
   about:
@@ -29,16 +28,15 @@ person:
     - "IT Specialist II at Stan Weaver with a decade of technical experience, from corporate IT support to live production technology. Provides advanced end-user support, administers Active Directory, and builds Python automation that removes manual work, including document processing with PII redaction deployed as a self-restarting Windows service."
     - "Outside the day job, runs a high-availability home lab behind a redundant OPNsense firewall cluster, built Lantern, an open source network scanner, and operates a live defensive honeypot. Leads Team SpringHill_Folders on Folding@Home. Focused on vulnerability management, identity and access, and detection work that holds up in production, not just in a lab."
 
-# Certifications named at the top of the page. The Classic skin adds "N Microsoft Applied Skills",
-# counted from the certifications below.
+# The hero also adds a "N Microsoft Applied Skills" pill, counted from the certifications below.
 hero_pills:
   - "CompTIA CySA+"
   - "CompTIA Security+"
   - "ISC2 Certified in Cybersecurity"
   - "Microsoft Azure Fundamentals"
 
-# Keep each value short (it sits beside its text) and put exact figures and
-# their dates in the text.
+# Keep each value short (it sits beside its text on phones) and put exact
+# figures and their dates in the text. Values count up as they scroll into view.
 # "[certifications]" in a value becomes the number of certifications below.
 stats:
   - value: "[certifications]"
@@ -65,7 +63,7 @@ now:
       text: "Deployed October 28, 2026, on Oracle Cloud Always Free. T-Pot logged 149,551 attacks in 24 hours as of October 30, 2026, about 3,660 in the last hour. See the live dashboard in Projects below."
       text_casefile: "Deployed October 28, 2026, on Oracle Cloud Always Free. T-Pot logged 149,551 attacks in 24 hours as of October 30, 2026, about 3,660 in the last hour. See the live dashboard on the Evidence Board below."
 
-# Topics listed for search engines (schema.org "knowsAbout" in _includes/meta.html).
+# Skills ticker on the Classic skin.
 ticker_skills:
   - "Python"
   - "PowerShell"
@@ -113,10 +111,9 @@ timeline:
     event: "A+ PASSED"
 
 # new_until: the "New" badge hides itself after this date (YYYY-MM-DD).
-# highlight: true shows the cert on phones before "Show all" is tapped (Classic skin). Wider screens
-# list every cert, grouped by issuer in the order the issuers first appear here.
-# feature: true gives the cert the wide card on the Case File skin.
-# issuer_short: optional label for the issuer; defaults to the issuer's first word.
+# highlight: true shows the cert before "Show all" is clicked (Classic skin). Aim for a count that fills
+# full rows: the feature card takes two cells, so 8 highlighted certs fill three rows of three.
+# issuer_short: optional label for the issuer tag; defaults to the issuer's first word.
 certifications:
   - name: "CompTIA CySA+ (CS0-004)"
     highlight: true
@@ -261,11 +258,10 @@ jobs:
           - "Operated and maintained live video production equipment for weekly services and events across six-plus years."
           - "Troubleshot AV issues in real time during live productions."
 
-# feature: true puts one project in the panel at the top of the Classic skin's Projects section. Its
-# figures draw the dot field there: one dot for every per_dot counted in total. The Case File skin
-# shows figures.text as a bullet instead, so update the numbers in both places.
+# The first project is shown as the featured card on the Classic skin.
 projects:
   - eyebrow: "Home Lab"
+    icon: "network"
     title: "Firewall, DNS, and Infrastructure Security"
     meta: "OPNsense | AdGuard | Hyper-V | Self-hosted, ongoing"
     bullets:
@@ -275,27 +271,17 @@ projects:
       - "Back up the lab with Veeam Backup &amp; Replication for automated backups and disaster recovery."
       - "Host local services behind that protection, including a Jellyfin media server and a server with a 1080 Ti for local AI testing."
   - eyebrow: "Live Defensive Honeypot"
+    icon: "radar"
     title: "T-Pot Honeypot, Attack Telemetry"
-    feature: true
     meta: "Oracle Cloud Always Free | T-Pot, Cowrie, Tanner | Oct 2026 - Present"
     bullets:
       - "Deployed a T-Pot honeypot on an isolated Oracle Cloud Always Free virtual machine, with only decoy services exposed to the internet."
       - "Collects real SSH, SQL, SIP, and HTTP attack telemetry through Cowrie, Dionaea, Sentrypeer, and Tanner, with an attack map showing source countries and service types."
-      - "The public dashboard shows live counts and trends, along with attacker IP addresses, locations, and the credentials they tried."
-    figures:
-      text: "Logged 402,862 attacks from 834 unique attackers in 60 countries in 24 hours as of December 10, 2026."
-      total: "402,862"
-      label: "attacks in 24 hours"
-      per_dot: 100
-      as_of: "December 10, 2026"
-      others:
-        - value: "834"
-          label: "unique attackers"
-        - value: "60"
-          label: "countries"
+      - "Logged 402,862 attacks from 834 unique attackers in 60 countries in 24 hours as of December 10, 2026. The public dashboard shows live counts and trends, along with attacker IP addresses, locations, and the credentials they tried."
     link_url: "https://threat.beardlab.us/display"
     link_label: "View the live attack dashboard"
   - eyebrow: "Offensive Security Practice"
+    icon: "target"
     title: "Hack The Box Labs"
     meta: "May 2026 - Present"
     bullets:
@@ -304,6 +290,7 @@ projects:
       - "Bash and PowerShell scripting to automate reconnaissance and interact with target systems."
       - "Translating offensive security findings into defensive strategies for enterprise networks."
   - eyebrow: "Open Source Security Tool"
+    icon: "lantern"
     title: "Lantern, Home Network Scanner"
     meta: "Python, stdlib only | Open source, MIT | Oct 2026 - Present"
     bullets:
@@ -318,6 +305,7 @@ projects:
 # hidden: true keeps an entry in this file but off the site.
 volunteering:
   - eyebrow: "Volunteer Leadership"
+    icon: "heart"
     title: "Folding@Home, Team SpringHill_Folders"
     meta: "Team Lead | Mar 2026 - Present"
     bullets:
@@ -327,6 +315,7 @@ volunteering:
     link_url: "https://landonbeard.beardlab.us/SpringHill_Folders/"
     link_label: "Visit the SpringHill Folders team page"
   - eyebrow: "Pro Bono IT"
+    icon: "hands"
     title: "Catchafire, Pro Bono IT Volunteer"
     # Hidden until there is a finished engagement to describe. Delete this line to show it.
     hidden: true
