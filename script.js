@@ -1,6 +1,8 @@
 (function () {
   var root = document.documentElement;
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var finePointer = window.matchMedia("(pointer: fine)").matches;
+  var toTop = document.getElementById("toTop");
 
   /* ---------- Theme ---------- */
   var themeToggle = document.getElementById("themeToggle");
@@ -120,14 +122,14 @@
     });
   });
 
-  /* A copy-link button beside each section heading, for sharing a section. */
-  document.querySelectorAll("section[id] .section-title").forEach(function (title) {
-    var section = title.closest("section[id]");
-    var label = title.textContent.trim();
+  /* A copy-link button beside each section's kicker, for sharing a section. */
+  document.querySelectorAll("section[id] > .wrap > .section-head .kicker, section[id] > .wrap > .contact-card .kicker").forEach(function (kicker) {
+    var section = kicker.closest("section[id]");
+    var label = kicker.lastChild && kicker.lastChild.nodeType === 3 ? kicker.lastChild.textContent.trim() : section.id;
     var button = document.createElement("button");
     button.type = "button";
     button.className = "section-link";
-    button.setAttribute("aria-label", "Copy link to " + label);
+    button.setAttribute("aria-label", "Copy link to the " + label + " section");
     button.title = "Copy link to this section";
     button.innerHTML = '<svg class="i" aria-hidden="true"><use href="#i-link"/></svg>';
     button.addEventListener("click", function () {
@@ -137,36 +139,110 @@
         announce("Link to " + label + " copied");
       }, function () { announce("Couldn't copy the link"); });
     });
-    title.appendChild(button);
+    kicker.appendChild(button);
   });
 
-  /* ---------- On phones, show the highlighted certifications first ----------
-     Certs marked highlight in _data/resume.yml show; the rest wait behind
-     "Show all". The CSS applies this on narrow screens only, so on wider
-     screens, in print and without JavaScript every cert shows. */
-  var certList = document.getElementById("certList");
-  if (certList) {
-    var certTotal = certList.querySelectorAll(".cert").length;
-    var certLeads = certList.querySelectorAll(".cert[data-highlight]").length;
-    if (certLeads > 0 && certLeads < certTotal) {
-      var certBtn = document.createElement("button");
-      var showCerts = function (all) {
-        certList.classList.toggle("is-collapsed", !all);
-        certBtn.setAttribute("aria-expanded", all ? "true" : "false");
-        certBtn.textContent = all ? "Show fewer" : "Show all " + certTotal + " certifications";
-      };
-      certBtn.type = "button";
-      certBtn.className = "cert-more";
-      certBtn.setAttribute("aria-controls", certList.id);
-      certBtn.addEventListener("click", function () {
-        var before = certBtn.getBoundingClientRect().top;
-        var all = certList.classList.contains("is-collapsed");
-        showCerts(all);
-        /* When folding back up, keep the button where it was on screen. */
-        if (!all) { window.scrollBy(0, certBtn.getBoundingClientRect().top - before); }
+  /* ---------- Certifications: highlighted set, "Show all", issuer filter ----------
+     Certs marked highlight in _data/resume.yml show first; the rest wait behind
+     "Show all". Picking an issuer shows every cert from that issuer. Without
+     JavaScript every cert is shown. */
+  var certGrid = document.querySelector(".cert-grid");
+  if (certGrid) {
+    var certCards = [].slice.call(certGrid.querySelectorAll(".cert-card"));
+    var issuerCounts = {};
+    var issuers = [];
+    var activeIssuer = "";
+    var certsExpanded = false;
+    var highlightCount = certGrid.querySelectorAll(".cert-card[data-highlight]").length;
+    var collapsible = highlightCount > 0 && highlightCount < certCards.length;
+    var moreBtn = null;
+    var filterStatus = document.createElement("p");
+    filterStatus.className = "sr-only";
+    filterStatus.setAttribute("aria-live", "polite");
+    certGrid.parentNode.insertBefore(filterStatus, certGrid);
+    var plural = function (n) { return n + (n === 1 ? " certification" : " certifications"); };
+    var applyCerts = function () {
+      var shown = 0;
+      certCards.forEach(function (card) {
+        var match = activeIssuer
+          ? card.getAttribute("data-issuer") === activeIssuer
+          : (certsExpanded || !collapsible || card.hasAttribute("data-highlight"));
+        card.hidden = !match;
+        if (match) { shown += 1; card.classList.add("visible"); }
       });
-      showCerts(false);
-      certList.parentNode.insertBefore(certBtn, certList.nextSibling);
+      if (moreBtn) {
+        moreBtn.parentNode.hidden = !!activeIssuer;
+        moreBtn.setAttribute("aria-expanded", certsExpanded ? "true" : "false");
+        moreBtn.firstChild.textContent = certsExpanded ? "Show fewer" : "Show all " + certCards.length + " certifications";
+      }
+      return shown;
+    };
+    certCards.forEach(function (card) {
+      var tag = card.querySelector(".issuer");
+      var issuer = tag ? tag.textContent.trim() : "Other";
+      card.setAttribute("data-issuer", issuer);
+      if (!issuerCounts[issuer]) { issuerCounts[issuer] = 0; issuers.push(issuer); }
+      issuerCounts[issuer] += 1;
+    });
+    if (collapsible) {
+      if (!certGrid.id) { certGrid.id = "certGrid"; }
+      var moreRow = document.createElement("div");
+      moreRow.className = "cert-more";
+      moreBtn = document.createElement("button");
+      moreBtn.type = "button";
+      moreBtn.className = "btn btn-ghost";
+      moreBtn.setAttribute("aria-controls", certGrid.id);
+      moreBtn.appendChild(document.createTextNode(""));
+      var moreIcon = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+      moreIcon.setAttribute("class", "i");
+      moreIcon.setAttribute("aria-hidden", "true");
+      var moreUse = document.createElementNS("http://www.w3.org/2000/svg", "use");
+      moreUse.setAttribute("href", "#i-arrow");
+      moreIcon.appendChild(moreUse);
+      moreBtn.appendChild(moreIcon);
+      moreRow.appendChild(moreBtn);
+      certGrid.parentNode.insertBefore(moreRow, certGrid.nextSibling);
+      moreBtn.addEventListener("click", function () {
+        var before = moreBtn.getBoundingClientRect().top;
+        certsExpanded = !certsExpanded;
+        var shown = applyCerts();
+        /* When collapsing, keep the button where it was on screen instead of
+           leaving the visitor far below the shortened grid. */
+        if (!certsExpanded) { window.scrollBy(0, moreBtn.getBoundingClientRect().top - before); }
+        filterStatus.textContent = certsExpanded ? "Showing all " + plural(shown) : "Showing " + shown + " highlighted certifications";
+      });
+      applyCerts();
+    }
+    if (issuers.length > 1) {
+      issuers.sort(function (a, b) { return issuerCounts[b] - issuerCounts[a] || a.localeCompare(b); });
+      var filterBar = document.createElement("div");
+      filterBar.className = "cert-filter";
+      filterBar.setAttribute("role", "group");
+      filterBar.setAttribute("aria-label", "Filter certifications by issuer");
+      var chips = [];
+      var addChip = function (label, value, count) {
+        var chip = document.createElement("button");
+        chip.type = "button";
+        chip.className = "cert-chip";
+        chip.setAttribute("aria-pressed", value === "" ? "true" : "false");
+        chip.setAttribute("aria-label", (value ? label : "All issuers") + ", " + count + (count === 1 ? " certification" : " certifications"));
+        chip.appendChild(document.createTextNode(label));
+        var num = document.createElement("span");
+        num.className = "cert-chip-count";
+        num.textContent = count;
+        chip.appendChild(num);
+        chip.addEventListener("click", function () {
+          chips.forEach(function (c) { c.setAttribute("aria-pressed", c === chip ? "true" : "false"); });
+          activeIssuer = value;
+          var shown = applyCerts();
+          filterStatus.textContent = "Showing " + plural(shown) + (value ? " from " + value : "");
+        });
+        chips.push(chip);
+        filterBar.appendChild(chip);
+      };
+      addChip("All", "", certCards.length);
+      issuers.forEach(function (issuer) { addChip(issuer, issuer, issuerCounts[issuer]); });
+      certGrid.parentNode.insertBefore(filterBar, filterStatus);
     }
   }
 
@@ -192,6 +268,59 @@
     topNav.addEventListener("focusin", function () { topNav.classList.remove("nav-hidden"); });
   }
 
+  /* ---------- Sliding highlight behind the active nav link ---------- */
+  var navLinkBox = document.getElementById("navLinks");
+  if (navLinkBox) {
+    var pill = document.createElement("span");
+    pill.className = "nav-pill";
+    pill.setAttribute("aria-hidden", "true");
+    navLinkBox.insertBefore(pill, navLinkBox.firstChild);
+    root.classList.add("nav-pill-ready");
+    var pillPlaced = false;
+    var placePill = function () {
+      var active = navLinkBox.querySelector("a.active");
+      if (!active || !active.offsetWidth) { pill.classList.remove("on"); return; }
+      if (!pillPlaced) { pill.style.transition = "none"; }
+      pill.style.width = active.offsetWidth + "px";
+      pill.style.height = active.offsetHeight + "px";
+      pill.style.transform = "translate(" + active.offsetLeft + "px, " + active.offsetTop + "px)";
+      if (!pillPlaced) { void pill.offsetWidth; pill.style.transition = ""; pillPlaced = true; }
+      pill.classList.add("on");
+    };
+    /* Watch only the links (not the pill itself, which would loop). */
+    if ("MutationObserver" in window) {
+      var linkWatcher = new MutationObserver(placePill);
+      navLinkBox.querySelectorAll("a").forEach(function (a) {
+        linkWatcher.observe(a, { attributes: true, attributeFilter: ["class"] });
+      });
+    }
+    window.addEventListener("resize", placePill);
+    placePill();
+  }
+
+  /* ---------- Experience timeline fills in as you scroll ---------- */
+  var timeline = document.querySelector(".timeline");
+  if (timeline) {
+    var jobs = [].slice.call(timeline.querySelectorAll(".job"));
+    var timelineTicking = false;
+    var fillTimeline = function () {
+      timelineTicking = false;
+      var rect = timeline.getBoundingClientRect();
+      var mark = window.innerHeight * 0.6;
+      var done = rect.height > 0 ? Math.min(1, Math.max(0, (mark - rect.top) / rect.height)) : 1;
+      timeline.style.setProperty("--tl", done.toFixed(3));
+      jobs.forEach(function (job) {
+        var dot = job.querySelector(".job-dot");
+        if (dot) { job.classList.toggle("reached", dot.getBoundingClientRect().top < mark); }
+      });
+    };
+    window.addEventListener("scroll", function () {
+      if (!timelineTicking) { timelineTicking = true; window.requestAnimationFrame(fillTimeline); }
+    }, { passive: true });
+    window.addEventListener("resize", fillTimeline);
+    fillTimeline();
+  }
+
   /* ---------- How long each role lasted, e.g. "2 yrs 1 mo" ---------- */
   var MONTHS = { jan: 0, feb: 1, mar: 2, apr: 3, may: 4, jun: 5, jul: 6, aug: 7, sep: 8, oct: 9, nov: 10, dec: 11 };
   var nowDate = new Date();
@@ -210,14 +339,19 @@
     if (months) { parts.push(months + (months === 1 ? " mo" : " mos")); }
     return parts.join(" ");
   }
-  document.querySelectorAll(".role-dates").forEach(function (el) {
-    var ends = (el.getAttribute("data-dates") || "").split(/\s+-\s+/);
+  document.querySelectorAll(".role-dates").forEach(function (pillEl) {
+    var ends = pillEl.textContent.split(/\s+[-\u2013\u2014]\s+/);
     if (ends.length !== 2) { return; }
     var start = monthIndex(ends[0]);
     var end = monthIndex(ends[1]);
     if (start === null || end === null || end < start) { return; }
     var label = formatMonths(end - start + 1);
-    if (label) { el.textContent += (el.textContent.trim() ? ", " : "") + label; }
+    if (!label) { return; }
+    var dur = document.createElement("span");
+    dur.className = "role-dur";
+    dur.textContent = label;
+    pillEl.appendChild(document.createTextNode(" "));
+    pillEl.appendChild(dur);
   });
 
   /* ---------- "Now" dates also say how long ago ---------- */
@@ -243,15 +377,73 @@
     time.parentNode.appendChild(ago);
   });
 
+  /* ---------- Briefly highlight the section a link jumps to ---------- */
+  var landTimers = {};
+  function landOn(id, delay) {
+    var section = id ? document.getElementById(id) : null;
+    var head = section ? section.querySelector(".section-head") : null;
+    if (!head) { return; }
+    window.clearTimeout(landTimers[id]);
+    head.classList.remove("landed");
+    landTimers[id] = window.setTimeout(function () {
+      head.classList.add("landed");
+      landTimers[id] = window.setTimeout(function () { head.classList.remove("landed"); }, 2000);
+    }, delay);
+  }
+  document.addEventListener("click", function (event) {
+    var link = event.target.closest ? event.target.closest("a[href^='#']") : null;
+    if (link) { landOn(link.getAttribute("href").slice(1), reduceMotion ? 0 : 450); }
+  });
+  if (location.hash) { landOn(location.hash.slice(1), 700); }
+
+  /* ---------- Back-to-top button ---------- */
+  function onScroll() {
+    var y = window.scrollY || root.scrollTop;
+    if (toTop) {
+      toTop.classList.toggle("show", y > window.innerHeight * 0.9);
+      var max = root.scrollHeight - window.innerHeight;
+      var done = max > 0 ? Math.min(1, Math.max(0, y / max)) : 0;
+      toTop.style.setProperty("--ring", (100 - done * 100).toFixed(1));
+    }
+  }
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+
+  /* ---------- Count-up for stat numbers like "16", "3+ yrs" or "400K+" ----------
+     A number written with commas ("1,200") keeps them while it counts. */
+  function countUp(el) {
+    var match = /^(\d{1,3}(?:,\d{3})+|\d+)(\D.*)?$/.exec(el.getAttribute("data-count") || "");
+    if (!match || /\//.test(match[2] || "")) { return; }
+    var grouped = match[1].indexOf(",") > -1;
+    var target = parseInt(match[1].replace(/,/g, ""), 10);
+    var suffix = match[2] || "";
+    var start = null;
+    function show(n) { el.textContent = (grouped ? n.toLocaleString("en-US") : String(n)) + suffix; }
+    function tick(now) {
+      if (start === null) { start = now; }
+      var t = Math.min(1, (now - start) / 1100);
+      var eased = 1 - Math.pow(1 - t, 3);
+      show(Math.round(target * eased));
+      if (t < 1) { window.requestAnimationFrame(tick); }
+    }
+    show(0);
+    window.requestAnimationFrame(tick);
+  }
+
+  /* Count up stat numbers when common.js reveals them. */
+  document.addEventListener("lb:reveal", function (event) {
+    if (!reduceMotion) { event.target.querySelectorAll("[data-count]").forEach(countUp); }
+  });
+
   /* ---------- On phones, fold long bullet lists behind "Show more" ----------
-     Each list in a job or project keeps its first two bullets; the rest wait
-     behind a button. An entry is only folded when that hides at least two
+     Each list in a job or project card keeps its first two bullets; the rest
+     wait behind a button. A card is only folded when that hides at least two
      bullets. The CSS applies the folding on narrow screens only, so on wider
      screens, in print and without JavaScript every bullet shows. */
   var FOLD_KEEP = 2;
-  document.querySelectorAll("[data-fold]").forEach(function (card) {
+  document.querySelectorAll(".job-card, #projects .project").forEach(function (card) {
     var extras = [];
-    card.querySelectorAll("ul").forEach(function (list) {
+    card.querySelectorAll("ul:not(.tags)").forEach(function (list) {
       [].slice.call(list.children).forEach(function (item, i) {
         if (i >= FOLD_KEEP) { extras.push(item); }
       });
@@ -273,7 +465,43 @@
       /* When folding back up, keep the button where it was on screen. */
       if (!open) { window.scrollBy(0, foldBtn.getBoundingClientRect().top - before); }
     });
-    var link = card.querySelector(".text-link");
+    var link = card.querySelector(".project-link");
     if (link) { card.insertBefore(foldBtn, link); } else { card.appendChild(foldBtn); }
   });
+
+  if (reduceMotion || !finePointer) { return; }
+
+  /* ---------- Pointer effects (mouse and trackpad only) ---------- */
+  document.querySelectorAll(".spot").forEach(function (card) {
+    card.addEventListener("pointermove", function (event) {
+      var rect = card.getBoundingClientRect();
+      card.style.setProperty("--mx", (event.clientX - rect.left) + "px");
+      card.style.setProperty("--my", (event.clientY - rect.top) + "px");
+    });
+  });
+
+  var photoFrame = photoCard ? photoCard.querySelector(".photo-frame") : null;
+  if (photoCard && photoFrame) {
+    photoCard.addEventListener("mousemove", function (event) {
+      var rect = photoCard.getBoundingClientRect();
+      var x = (event.clientX - rect.left) / rect.width - 0.5;
+      var y = (event.clientY - rect.top) / rect.height - 0.5;
+      photoFrame.style.transform = "rotateY(" + x * 10 + "deg) rotateX(" + -y * 10 + "deg) scale(1.02)";
+    });
+    photoCard.addEventListener("mouseleave", function () { photoFrame.style.transform = ""; });
+  }
+
+  var heroBg = document.querySelector(".hero-bg");
+  if (heroBg) {
+    var ticking = false;
+    window.addEventListener("scroll", function () {
+      if (ticking) { return; }
+      ticking = true;
+      window.requestAnimationFrame(function () {
+        var y = window.scrollY || 0;
+        if (y < 900) { heroBg.style.transform = "translateY(" + y * 0.25 + "px)"; }
+        ticking = false;
+      });
+    }, { passive: true });
+  }
 })();

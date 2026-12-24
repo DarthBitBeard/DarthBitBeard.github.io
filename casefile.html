@@ -218,9 +218,6 @@ noindex: true
             {%- for b in proj.bullets %}
             <li>{{ b }}</li>
             {%- endfor %}
-            {%- if proj.figures %}
-            <li>{{ proj.figures.text }}</li>
-            {%- endif %}
           </ul>
           {%- if proj.link_url %}
           <p><a class="project-link" href="{{ proj.link_url }}" target="_blank" rel="noopener">{{ proj.link_label }}<span class="sr-only"> (opens in a new tab)</span></a></p>
