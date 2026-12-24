@@ -872,6 +872,8 @@ html:not(.js) .job-dot { background: var(--blue); }
 .attack-scale { margin: 6px 0 26px; padding: 26px 28px 20px; border-radius: 22px; }
 .viz-figures { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 14px; margin-bottom: 22px; }
 .viz-figures p { margin: 0; color: #c3cfde; }
+/* One group, so the tiles move to the next line together. */
+.viz-others { display: flex; flex-wrap: wrap; gap: 14px; }
 .viz-figures strong { display: inline-block; font-weight: 800; letter-spacing: -0.045em; line-height: 1; font-variant-numeric: tabular-nums; }
 .viz-figures .viz-total { margin-right: auto; font-size: 1.05rem; font-weight: 600; }
 .viz-total strong {
@@ -1317,6 +1319,7 @@ html.sk-arriving .hero .reveal { transition-delay: calc(0.75s + var(--i, 0) * 90
   .viz-total { flex-basis: 100%; }
   .viz-total strong { display: block; margin-bottom: 6px; }
   .viz-figures { gap: 10px; }
+  .viz-others { flex: 1 1 100%; gap: 10px; }
   .viz-other { flex: 1 1 0; padding: 12px 14px; font-size: 0.88rem; white-space: nowrap; }
   .viz-other strong { display: block; margin-bottom: 4px; }
   .dot-field--wide { display: none; }
