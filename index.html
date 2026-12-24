@@ -5,8 +5,6 @@
 {%- assign p = r.person -%}
 {%- assign v = site.time | date: '%s' -%}
 {%- assign today = site.time | date: '%Y-%m-%d' -%}
-{%- assign first_name = p.name | split: ' ' | first -%}
-{%- assign last_name = p.name | split: ' ' | last -%}
 {%- assign current = r.jobs | first -%}
 {%- assign vcard_name = p.name | replace: ' ', '_' | append: '.vcf' -%}
 <!DOCTYPE html>
@@ -17,8 +15,8 @@
 {% include csp.html %}
 {% include meta.html %}
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0b0f17" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f8fafc" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b1018" media="(prefers-color-scheme: dark)">
 <script src="head.js?v={{ v }}" data-skin="classic"></script>
 <link rel="preload" href="fonts/inter-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="styles.css?v={{ v }}">
@@ -33,7 +31,6 @@
 {% include skin-transition.html skin="classic" %}
 {% include icons.html %}
 <a class="skip-link" href="#main">Skip to content</a>
-<div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
 
 <header class="nav" id="topNav">
   <nav class="nav-inner" aria-label="Main navigation">
@@ -51,140 +48,143 @@
       <svg class="i i-sun" aria-hidden="true"><use href="#i-sun"/></svg>
     </button>
     <button class="icon-btn menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="navLinks" aria-label="Open menu"><span class="menu-icon" aria-hidden="true"></span></button>
-    <a class="nav-cta" href="mailto:{{ p.email }}"><svg class="i" aria-hidden="true"><use href="#i-mail"/></svg>Email me</a>
+    <a class="nav-cta" href="mailto:{{ p.email }}">Email me</a>
   </nav>
 </header>
 
 <main id="main">
   <section class="hero" id="top">
-    <div class="hero-bg" aria-hidden="true">
-      <div class="hero-grid"></div>
-      <div class="blob blob-1"></div>
-      <div class="blob blob-2"></div>
-      <div class="blob blob-3"></div>
-    </div>
-    <div class="wrap hero-split">
-      <div class="hero-text">
-        <p class="status-chip reveal"><span class="status-dot" aria-hidden="true"></span>{{ current.roles[0].titles[0].name }} at {{ current.short }}</p>
-        <h1 class="reveal">{{ first_name }} <span class="grad-text">{{ last_name }}</span></h1>
-        <p class="hero-role reveal">{{ p.title }} <span aria-hidden="true">/</span> {{ p.field }}</p>
-        <p class="hero-sub reveal">{{ p.tagline }}</p>
-        <div class="hero-ctas reveal">
-          <a class="btn btn-primary" href="#projects">View security projects<svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-          <a class="btn btn-ghost" href="{{ p.resume_pdf }}" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-external"/></svg>View resume<span class="sr-only"> (PDF, opens in a new tab)</span></a>
+    <div class="wrap">
+      <div class="hero-split">
+        <div class="hero-text">
+          <h1>{{ p.name }}</h1>
+          <p class="hero-lead">{{ p.headline }}</p>
+          <p class="hero-sub">{{ p.tagline }}</p>
+          <div class="hero-ctas">
+            <a class="btn btn-primary" href="{{ p.resume_pdf }}" target="_blank" rel="noopener">View resume<svg class="i" aria-hidden="true"><use href="#i-external"/></svg><span class="sr-only"> (PDF, opens in a new tab)</span></a>
+            <a class="btn btn-ghost" href="#projects">See security projects</a>
+          </div>
         </div>
-        <ul class="hero-pills reveal" aria-label="Key certifications">
-          {%- for pill in r.hero_pills %}
-          <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>{{ pill }}</li>
-          {%- endfor %}
-          {%- assign applied_skills = r.certifications | where_exp: "c", "c.name contains 'Applied Skills'" %}
-          {%- if applied_skills.size > 0 %}
-          <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>{{ applied_skills.size }} Microsoft Applied Skills</li>
-          {%- endif %}
-        </ul>
+        <div class="photo-card" id="photoCard">
+          <div class="photo-frame">
+            {% include photo.html sizes="(max-width: 860px) 112px, 400px" %}
+          </div>
+        </div>
       </div>
-      <figure class="photo-card reveal" id="photoCard">
-        <div class="photo-glow" aria-hidden="true"></div>
-        <div class="photo-frame">
-          {% include photo.html sizes="(max-width: 860px) 136px, 400px" %}
+      {%- assign applied_skills = r.certifications | where_exp: "c", "c.name contains 'Applied Skills'" %}
+      <dl class="hero-facts">
+        <div>
+          <dt>Current role</dt>
+          <dd><span class="live" aria-hidden="true"></span>{{ current.roles[0].titles[0].name }} at {{ current.short }}</dd>
         </div>
-        <div class="float-badge float-badge--a" aria-hidden="true"><svg class="i" aria-hidden="true"><use href="#i-shield"/></svg><span><b>{{ r.certifications | size }}</b> certifications</span></div>
-        <div class="float-badge float-badge--b"><svg class="i" aria-hidden="true"><use href="#i-pin"/></svg><span>{{ p.location }}</span></div>
-        <figcaption class="sr-only">{{ p.photo_caption }}</figcaption>
-      </figure>
+        <div>
+          <dt>Certified in</dt>
+          <dd>{{ r.hero_pills | join: ", " }}{% if applied_skills.size > 0 %}, {{ applied_skills.size }} Microsoft Applied Skills{% endif %}</dd>
+        </div>
+        <div>
+          <dt>Based in</dt>
+          <dd>{{ p.location }}</dd>
+        </div>
+      </dl>
     </div>
-    <a class="scroll-hint" href="#now" aria-label="Scroll to content"><span></span></a>
   </section>
 
-  <div class="ticker">
-    <div class="ticker-track">
-      {% for s in r.ticker_skills %}<span>{{ s }}</span>{% endfor %}
-      {% for s in r.ticker_skills %}<span aria-hidden="true">{{ s }}</span>{% endfor %}
-    </div>
-  </div>
-
-  <section class="now" id="now" aria-label="What {{ first_name }} is working on now">
-    <div class="wrap">
-      <div class="now-head reveal">
-        <h2 class="kicker"><span class="live-dot" aria-hidden="true"></span>Now</h2>
-        <p class="now-asof">Updated <time datetime="{{ r.now.as_of | date: '%Y-%m-%d' }}">{{ r.now.as_of | date: '%B %Y' }}</time></p>
+  <section class="section section--now" id="now">
+    <div class="wrap split">
+      <div class="section-head">
+        <div class="section-title"><h2>Now</h2></div>
+        <p class="section-intro">Updated <time datetime="{{ r.now.as_of | date: '%Y-%m-%d' }}">{{ r.now.as_of | date: '%B %Y' }}</time></p>
       </div>
-      <div class="now-grid">
+      <ol class="rows">
         {%- for item in r.now.items %}
-        <article class="now-item reveal"><p class="now-date"><time datetime="{{ item.date | date: '%Y-%m-%d' }}">{{ item.date | date: '%b %-d, %Y' }}</time></p><h3>{{ item.title }}</h3><p>{{ item.text }}</p></article>
+        <li class="row now-item">
+          <p class="row-date now-date"><time datetime="{{ item.date | date: '%Y-%m-%d' }}">{{ item.date | date: '%b %-d, %Y' }}</time></p>
+          <div class="row-body"><h3>{{ item.title }}</h3><p>{{ item.text }}</p></div>
+        </li>
         {%- endfor %}
-      </div>
+      </ol>
     </div>
   </section>
 
   <section class="section" id="about">
-    <div class="wrap">
-      <div class="section-head reveal">
-        <p class="kicker"><span>01</span>About</p>
-        <h2>Built in real environments, not just labs on paper</h2>
+    <div class="wrap split">
+      <div class="section-head">
+        <div class="section-title"><h2>About</h2></div>
       </div>
-      <div class="about-layout">
-        <div class="about-lead reveal">
+      <div class="about">
+        <div class="about-text">
           {%- for para in p.about %}
-          <p>{{ para }}</p>
+          <p>{{ para | replace: "'", "’" }}</p>
           {%- endfor %}
         </div>
-        <div class="about-stats">
+        <ul class="facts">
           {%- assign cert_count = r.certifications | size %}
           {%- for s in r.stats %}
           {%- assign sv = s.value | replace: "[certifications]", cert_count %}
-          <div class="stat-tile spot reveal"><p class="stat-num" data-count="{{ sv }}">{{ sv }}</p><p>{{ s.text }}</p></div>
+          <li><strong>{{ sv }}</strong><span>{{ s.text }}</span></li>
           {%- endfor %}
-        </div>
+        </ul>
       </div>
     </div>
   </section>
 
-  <section class="section band" id="certifications">
+  <section class="section" id="certifications">
     <div class="wrap">
-      <div class="section-head reveal">
-        <p class="kicker"><span>02</span>Certifications</p>
-        <h2>Verified credentials</h2>
+      <div class="section-head">
+        <div class="section-title"><h2>Certifications</h2></div>
         <p class="section-intro">Led by CySA+ and the CSAP and CSIS stackable certifications. Most link to a public verification page.</p>
       </div>
-      <div class="cert-grid">
-        {%- for c in r.certifications %}
-        {%- assign issuer_label = c.issuer | split: ' ' | first %}
-        {%- if c.issuer_short %}{% assign issuer_label = c.issuer_short %}{% endif %}
-        {%- assign issuer_key = issuer_label | downcase | split: ' ' | first %}
-        <article class="cert-card spot{% if c.feature %} cert-feature{% endif %}{% if c.verify_url %} cert-linked{% endif %} reveal"{% if c.highlight %} data-highlight{% endif %}>
-          <div class="cert-top"><span class="issuer issuer--{{ issuer_key }}">{{ issuer_label }}</span>{% if c.new_until and c.new_until > today %}<span class="cert-badge" data-new-until="{{ c.new_until }}">New</span>{% endif %}</div>
-          <h3>{{ c.name }}</h3>
-          <p>{{ c.detail }}</p>
-          {%- if c.verify_url %}
-          <a class="cert-verify" href="{{ c.verify_url }}" target="_blank" rel="noopener">{{ c.verify_label }}<svg class="i" aria-hidden="true"><use href="#i-external"/></svg><span class="sr-only"> (opens in a new tab)</span></a>
-          {%- endif %}
-        </article>
+      <div class="certs" id="certList">
+        {%- assign issuers = r.certifications | group_by: "issuer" %}
+        {%- for g in issuers %}
+        {%- assign issuer_label = g.name | split: ' ' | first %}
+        {%- if g.items[0].issuer_short %}{% assign issuer_label = g.items[0].issuer_short %}{% endif %}
+        {%- assign leads = g.items | where: "highlight", true %}
+        <section class="cert-group"{% if leads.size > 0 %} data-highlight{% endif %}>
+          <h3>{{ issuer_label }}</h3>
+          <ul>
+            {%- for c in g.items %}
+            <li class="cert"{% if c.highlight %} data-highlight{% endif %}>
+              <div class="cert-main">
+                {%- if c.verify_url %}
+                <a class="cert-name" href="{{ c.verify_url }}" target="_blank" rel="noopener">{{ c.name }}<span class="sr-only">, {{ c.verify_label | downcase | replace: "credly", "Credly" | replace: "microsoft learn", "Microsoft Learn" }} (opens in a new tab)</span></a>
+                {%- else %}
+                <span class="cert-name">{{ c.name }}</span>
+                {%- endif %}
+                <span class="cert-detail">{{ c.detail }}{% if c.new_until and c.new_until > today %}<span class="cert-new" data-new-until="{{ c.new_until }}">New</span>{% endif %}</span>
+              </div>
+              {%- if c.verify_url %}
+              <span class="cert-verify" aria-hidden="true">Verify<svg class="i"><use href="#i-external"/></svg></span>
+              {%- endif %}
+            </li>
+            {%- endfor %}
+          </ul>
+        </section>
         {%- endfor %}
       </div>
     </div>
   </section>
 
   <section class="section" id="experience">
-    <div class="wrap">
-      <div class="section-head reveal">
-        <p class="kicker"><span>03</span>Experience</p>
-        <h2>A decade of keeping systems running</h2>
+    <div class="wrap split">
+      <div class="section-head">
+        <div class="section-title"><h2>Experience</h2></div>
         <p class="section-intro">Advanced support, Active Directory, and Python automation that removes manual work.</p>
       </div>
-      <ol class="timeline">
+      <ol class="rows">
         {%- for job in r.jobs %}
-        <li class="job reveal">
-          <span class="job-dot" aria-hidden="true"></span>
-          <p class="job-span">{{ job.span }}</p>
-          <div class="job-card">
-            <h3>{{ job.employer }}{% if job.span contains 'Present' %} <span class="job-current"><span class="live-dot" aria-hidden="true"></span>Current</span>{% endif %}</h3>
+        {%- comment %} A role's dates are left out when they match the job's own, shown beside it. {% endcomment %}
+        {%- assign job_dates = job.span | replace: "—", "-" %}
+        <li class="row job">
+          <p class="row-date">{% if job.span contains 'Present' %}<span class="live" aria-hidden="true"></span>{% endif %}{{ job.span | replace: "—", "to" }}</p>
+          <div class="row-body" data-fold>
+            <h3>{{ job.employer }}</h3>
             {%- if job.location %}
             <p class="job-loc">{{ job.location }}</p>
             {%- endif %}
             {%- for role in job.roles %}
-            <div class="role">{% for t in role.titles %}<p class="role-title"><strong>{{ t.name }}</strong><span class="role-dates">{{ t.dates }}</span></p>{% endfor %}</div>
-            <ul>
+            <div class="role">{% for t in role.titles %}<p class="role-title"><strong>{{ t.name }}</strong> <span class="role-dates" data-dates="{{ t.dates }}">{% if t.dates != job_dates %}{{ t.dates | replace: " - ", " to " }}{% endif %}</span></p>{% endfor %}</div>
+            <ul class="points">
               {%- for b in role.bullets %}
               <li>{{ b }}</li>
               {%- endfor %}
@@ -197,38 +197,74 @@
     </div>
   </section>
 
-  <section class="section dark-band" id="projects">
-    <div class="dark-band-bg" aria-hidden="true"></div>
+  <section class="section" id="projects">
     <div class="wrap">
-      <div class="section-head reveal">
-        <p class="kicker"><span>04</span>Projects</p>
-        <h2>Hands-on security work</h2>
+      <div class="section-head">
+        <div class="section-title"><h2>Projects</h2></div>
         <p class="section-intro">Built and run outside the day job: a high availability home lab, hands-on offensive security practice, an open source defensive scanner, and a live defensive honeypot, plus volunteer leadership of a Folding@Home research team.</p>
       </div>
-      <div class="bento">
-        {%- assign shown_vol = r.volunteering | where_exp: "v", "v.hidden != true" %}
-        {%- assign bento_items = r.projects | concat: shown_vol %}
-        {%- for proj in bento_items %}
-        <article class="project spot{% if forloop.first %} project-feature{% endif %} reveal">
-          <div class="project-head">
-            <span class="project-icon" aria-hidden="true"><svg class="i"><use href="#i-{{ proj.icon }}"/></svg></span>
-            <p class="project-eyebrow">{{ proj.eyebrow }}</p>
-          </div>
-          <h3>{{ proj.title }}</h3>
-          <ul class="tags" aria-label="Details">
-            {%- assign tags = proj.meta | split: ' | ' %}
+      {%- assign shown_vol = r.volunteering | where_exp: "v", "v.hidden != true" %}
+      {%- assign all_projects = r.projects | concat: shown_vol %}
+      {%- assign lead = all_projects | where: "feature", true | first %}
+      {%- if lead %}
+      <article class="lead-project project">
+        <header class="lead-head">
+          <h3>{{ lead.title }}</h3>
+          <ul class="meta">
+            {%- assign tags = lead.meta | split: ' | ' %}
             {%- for t in tags %}
-            <li>{{ t }}</li>
+            <li>{% if t contains 'Present' %}<span class="live" aria-hidden="true"></span>{% endif %}{{ t | replace: " - ", " to " }}</li>
             {%- endfor %}
           </ul>
-          <ul class="project-points">
-            {%- for b in proj.bullets %}
-            <li>{{ b }}</li>
+        </header>
+        {%- if lead.figures %}
+        {%- assign f = lead.figures %}
+        <figure class="scale">
+          <div class="scale-figures">
+            <p class="scale-total"><strong>{{ f.total }}</strong> {{ f.label }}</p>
+            {%- for o in f.others %}
+            <p class="scale-other"><strong>{{ o.value }}</strong> {{ o.label }}</p>
             {%- endfor %}
-          </ul>
-          {%- if proj.link_url %}
-          <a class="project-link" href="{{ proj.link_url }}" target="_blank" rel="noopener">{{ proj.link_label }}<svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg><span class="sr-only"> (opens in a new tab)</span></a>
-          {%- endif %}
+          </div>
+          {% include dot-field.html id="wide" total=f.total per_dot=f.per_dot cols=160 r="2.7" %}
+          {% include dot-field.html id="narrow" total=f.total per_dot=f.per_dot cols=72 r="3" %}
+          <figcaption>Each dot is {{ f.per_dot }} attacks, as of {{ f.as_of }}</figcaption>
+        </figure>
+        {%- endif %}
+        <ul class="points lead-points">
+          {%- for b in lead.bullets %}
+          <li>{{ b }}</li>
+          {%- endfor %}
+        </ul>
+        {%- if lead.link_url %}
+        <a class="btn btn-light" href="{{ lead.link_url }}" target="_blank" rel="noopener">{{ lead.link_label }}<svg class="i" aria-hidden="true"><use href="#i-external"/></svg><span class="sr-only"> (opens in a new tab)</span></a>
+        {%- endif %}
+      </article>
+      {%- endif %}
+      <div class="projects">
+        {%- for proj in all_projects %}
+        {%- if lead and proj.title == lead.title %}{% continue %}{% endif %}
+        <article class="project project-row">
+          <header>
+            <h3>{{ proj.title }}</h3>
+            <ul class="meta">
+              <li>{{ proj.eyebrow | capitalize }}</li>
+              {%- assign tags = proj.meta | split: ' | ' %}
+              {%- for t in tags %}
+              <li>{% if t contains 'Present' or t contains 'ongoing' %}<span class="live" aria-hidden="true"></span>{% endif %}{{ t | replace: " - ", " to " }}</li>
+              {%- endfor %}
+            </ul>
+          </header>
+          <div class="project-body" data-fold>
+            <ul class="points">
+              {%- for b in proj.bullets %}
+              <li>{{ b }}</li>
+              {%- endfor %}
+            </ul>
+            {%- if proj.link_url %}
+            <a class="text-link" href="{{ proj.link_url }}" target="_blank" rel="noopener">{{ proj.link_label }}<svg class="i" aria-hidden="true"><use href="#i-external"/></svg><span class="sr-only"> (opens in a new tab)</span></a>
+            {%- endif %}
+          </div>
         </article>
         {%- endfor %}
       </div>
@@ -237,101 +273,59 @@
 
   <section class="section" id="skills">
     <div class="wrap">
-      <div class="section-head reveal">
-        <p class="kicker"><span>05</span>Skills and Education</p>
-        <h2>The toolkit</h2>
+      <div class="section-head">
+        <div class="section-title"><h2>Skills and education</h2></div>
       </div>
-      <div class="skill-grid">
+      <div class="skills">
         {%- for g in r.skills %}
-        <article class="skill-card spot reveal">
+        <section class="skill-group">
           <h3>{{ g.group }}</h3>
-          <ul class="chips">
+          <ul>
             {%- for item in g.items %}
             <li>{{ item | slice: 0 | upcase }}{{ item | slice: 1, 200 }}</li>
             {%- endfor %}
           </ul>
-        </article>
+        </section>
         {%- endfor %}
       </div>
-      <div class="education reveal">
-        <span class="project-icon" aria-hidden="true"><svg class="i"><use href="#i-grad"/></svg></span>
+      <div class="education">
         <h3>Education</h3>
         <ul>
           {%- for e in r.education %}
-          <li><strong>{{ e.school }}</strong><span>{{ e.years }}</span></li>
+          <li>{{ e.school }} <span>{{ e.years | replace: " - ", " to " }}</span></li>
           {%- endfor %}
         </ul>
       </div>
     </div>
   </section>
 
-  <section class="section contact" id="contact">
+  <section class="contact" id="contact">
     <div class="wrap">
-      <div class="contact-card reveal">
-        <div class="contact-glow" aria-hidden="true"></div>
-        <p class="kicker kicker--light"><span>06</span>Contact</p>
-        <h2>Let's talk security</h2>
-        <p>For IT and cybersecurity roles, or to talk through a project, email is the fastest way to reach me.</p>
-        <div class="contact-email-row">
-          <a class="contact-email" href="mailto:{{ p.email }}"><svg class="i" aria-hidden="true"><use href="#i-mail"/></svg>{{ p.email }}</a>
-          <button class="copy-email" type="button" data-copy="{{ p.email }}" data-copied="Email address copied" aria-label="Copy email address" title="Copy email address"><svg class="i" aria-hidden="true"><use href="#i-copy"/></svg></button>
-        </div>
-        <div class="contact-links">
-          <a class="btn btn-on-dark" href="{{ p.linkedin }}" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-briefcase"/></svg>LinkedIn<span class="sr-only"> (opens in a new tab)</span></a>
-          <a class="btn btn-on-dark" href="{{ p.github }}" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-code"/></svg>GitHub<span class="sr-only"> (opens in a new tab)</span></a>
-          <a class="btn btn-on-dark" href="{{ p.resume_pdf }}" download><svg class="i" aria-hidden="true"><use href="#i-download"/></svg>Download resume (PDF)</a>
-          <a class="btn btn-on-dark" href="contact.vcf" download="{{ vcard_name }}"><svg class="i" aria-hidden="true"><use href="#i-contact"/></svg>Save contact</a>
-        </div>
+      <div class="section-title"><h2>Let’s talk security</h2></div>
+      <p class="contact-intro">For IT and cybersecurity roles, or to talk through a project, email is the fastest way to reach me.</p>
+      <div class="contact-row">
+        <a class="contact-email" href="mailto:{{ p.email }}">{{ p.email }}</a>
+        <button class="copy-email" type="button" data-copy="{{ p.email }}" data-copied="Email address copied"><svg class="i" aria-hidden="true"><use href="#i-copy"/></svg>Copy<span class="sr-only"> email address</span></button>
       </div>
+      <ul class="contact-links">
+        <li><a href="{{ p.linkedin }}" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-briefcase"/></svg>LinkedIn<span class="sr-only"> (opens in a new tab)</span></a></li>
+        <li><a href="{{ p.github }}" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-code"/></svg>GitHub<span class="sr-only"> (opens in a new tab)</span></a></li>
+        <li><a href="{{ p.resume_pdf }}" download><svg class="i" aria-hidden="true"><use href="#i-download"/></svg>Download resume (PDF)</a></li>
+        <li><a href="contact.vcf" download="{{ vcard_name }}"><svg class="i" aria-hidden="true"><use href="#i-contact"/></svg>Save contact</a></li>
+      </ul>
     </div>
   </section>
 </main>
 
 <footer>
-  <div class="wrap">
-    <div class="footer-grid">
-      <div class="footer-about">
-        <p class="footer-brand"><span class="logo-mark" aria-hidden="true">LB</span>{{ p.name }}</p>
-        <p>{{ p.title }}, {{ p.field }}</p>
-        <p>{{ p.location }}</p>
-      </div>
-      <nav class="footer-cols" aria-label="Footer">
-        <div>
-          <p class="footer-h">On this page</p>
-          <ul>
-            <li><a href="#about">About</a></li>
-            <li><a href="#certifications">Certifications</a></li>
-            <li><a href="#experience">Experience</a></li>
-            <li><a href="#projects">Projects</a></li>
-            <li><a href="#skills">Skills</a></li>
-            <li><a href="#contact">Contact</a></li>
-          </ul>
-        </div>
-        <div>
-          <p class="footer-h">Elsewhere</p>
-          <ul>
-            <li><a href="{{ p.linkedin }}" target="_blank" rel="noopener">LinkedIn<span class="sr-only"> (opens in a new tab)</span></a></li>
-            <li><a href="{{ p.github }}" target="_blank" rel="noopener">GitHub<span class="sr-only"> (opens in a new tab)</span></a></li>
-            <li><a href="mailto:{{ p.email }}">Email</a></li>
-          </ul>
-        </div>
-        <div>
-          <p class="footer-h">Resume</p>
-          <ul>
-            <li><a href="{{ p.resume_pdf }}" target="_blank" rel="noopener">Resume (PDF)<span class="sr-only"> (opens in a new tab)</span></a></li>
-            <li><a href="contact.vcf" download="{{ vcard_name }}">Save contact card</a></li>
-          </ul>
-        </div>
-      </nav>
-    </div>
-    <div class="footer-bottom">
-      <p>Last updated <time datetime="{{ site.time | date: '%Y-%m-%d' }}">{{ site.time | date: '%B %-d, %Y' }}</time>.</p>
-    </div>
+  <div class="wrap footer-row">
+    <p class="footer-brand"><span class="logo-mark" aria-hidden="true">LB</span>{{ p.name }}, {{ p.location }}</p>
+    <p>Last updated <time datetime="{{ site.time | date: '%Y-%m-%d' }}">{{ site.time | date: '%B %-d, %Y' }}</time></p>
+    <a class="footer-top" href="#top">Back to top<svg class="i" aria-hidden="true"><use href="#i-arrow-up"/></svg></a>
   </div>
 </footer>
 <script id="eggData" type="application/json">{"person": {{ p | jsonify }}, "certs": {{ r.certifications | map: "name" | jsonify }}, "projects": {{ r.projects | map: "title" | jsonify }}}</script>
 
 <div class="copy-toast" id="copyToast" role="status" aria-live="polite"></div>
-<a class="to-top" id="toTop" href="#top" aria-label="Back to top"><svg class="to-top-ring" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24" pathLength="100"/></svg><svg class="i" aria-hidden="true"><use href="#i-arrow-up"/></svg></a>
 </body>
 </html>

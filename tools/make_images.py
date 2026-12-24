@@ -21,6 +21,7 @@ TITLE = "IT Specialist II  |  Cybersecurity"
 CERTS = "CySA+  ·  Security+  ·  ISC2 CC  ·  Azure Fundamentals"
 URL = "landonbeard.beardlab.us"
 BLUE = (0, 113, 227)
+NAVY = (30, 58, 95)  # matches the logo badge on the page and favicon.svg
 
 
 def font(bold: bool, size: int) -> ImageFont.FreeTypeFont:
@@ -98,7 +99,7 @@ def icons() -> None:
         img = Image.new("RGBA", (big, big), (0, 0, 0, 0))
         draw = ImageDraw.Draw(img)
         radius = 0 if name.startswith("apple") else round(big * 0.22)
-        draw.rounded_rectangle([0, 0, big - 1, big - 1], radius=radius, fill=BLUE)
+        draw.rounded_rectangle([0, 0, big - 1, big - 1], radius=radius, fill=NAVY)
         f = font(True, round(big * 0.5))
         box = draw.textbbox((0, 0), "LB", font=f)
         tw, th = box[2] - box[0], box[3] - box[1]
