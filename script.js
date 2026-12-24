@@ -441,6 +441,52 @@
     });
   });
 
+  /* ---------- Capture-the-flag board: the captured flags light up in order ---------- */
+  document.querySelectorAll(".flag-board").forEach(function (board) {
+    board.querySelectorAll(".flag--got").forEach(function (flag, i) { flag.style.setProperty("--n", i); });
+    board.addEventListener("lb:reveal", function () {
+      board.classList.add("is-lighting");
+      /* Drop the delays afterwards, so the flags answer the mouse at once. */
+      window.setTimeout(function () { board.classList.remove("is-lighting"); }, 2600);
+    });
+  });
+
+  /* ---------- Firewall failover ----------
+     Plays once when it scrolls into view; after that the button runs it. */
+  var failover = document.getElementById("failover");
+  if (failover) {
+    var foButton = failover.querySelector(".failover-btn");
+    var foStatus = failover.querySelector(".fo-status");
+    var foTimers = [];
+    var setPrimary = function (down) {
+      failover.classList.toggle("is-down", down);
+      failover.querySelectorAll("small[data-up]").forEach(function (el) {
+        el.textContent = el.getAttribute(down ? "data-down" : "data-up");
+      });
+      foStatus.textContent = down
+        ? "The primary is offline, and the backup is carrying the traffic"
+        : "The primary is active, and the backup is standing by";
+      foButton.textContent = down ? "Bring the primary back" : "Take the primary down";
+    };
+    /* Reaching for the button ends the demo, so it can't change under a click.
+       Only the visitor's own changes are read out, not the demo's. */
+    var takeOver = function () {
+      foTimers.forEach(window.clearTimeout);
+      foStatus.setAttribute("aria-live", "polite");
+    };
+    foButton.addEventListener("pointerenter", takeOver);
+    foButton.addEventListener("focus", takeOver);
+    foButton.addEventListener("click", function () {
+      takeOver();
+      setPrimary(!failover.classList.contains("is-down"));
+    });
+    failover.addEventListener("lb:reveal", function () {
+      if (reduceMotion) { return; }
+      foTimers.push(window.setTimeout(function () { setPrimary(true); }, 2400));
+      foTimers.push(window.setTimeout(function () { setPrimary(false); }, 6000));
+    });
+  }
+
   /* ---------- On phones, fold long bullet lists behind "Show more" ----------
      Each list in a job or project card keeps its first two bullets; the rest
      wait behind a button. A card is only folded when that hides at least two

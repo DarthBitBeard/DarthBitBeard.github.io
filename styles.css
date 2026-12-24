@@ -859,21 +859,22 @@ html:not(.js) .job-dot { background: var(--blue); }
 .project-lead .project-head .live-dot { margin-left: 2px; }
 .project-lead .project-points { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 32px; }
 .project-lead .btn { align-self: flex-start; margin-top: 16px; }
-.attack-scale {
-  margin: 6px 0 26px;
-  padding: 26px 28px 20px;
-  border-radius: 22px;
+.viz {
+  margin: 4px 0 24px;
+  padding: 22px 22px 18px;
+  border-radius: 20px;
   border: 1px solid rgba(124, 196, 255, 0.18);
   background:
     radial-gradient(70% 90% at 15% 0%, rgba(56, 189, 248, 0.14), transparent 70%),
     radial-gradient(60% 90% at 100% 100%, rgba(99, 102, 241, 0.2), transparent 70%),
     rgba(4, 9, 18, 0.5);
 }
-.attack-figures { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 14px; margin-bottom: 22px; }
-.attack-figures p { margin: 0; color: #c3cfde; }
-.attack-figures strong { display: inline-block; font-weight: 800; letter-spacing: -0.045em; line-height: 1; font-variant-numeric: tabular-nums; }
-.attack-figures .attack-total { margin-right: auto; font-size: 1.05rem; font-weight: 600; }
-.attack-total strong {
+.attack-scale { margin: 6px 0 26px; padding: 26px 28px 20px; border-radius: 22px; }
+.viz-figures { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 14px; margin-bottom: 22px; }
+.viz-figures p { margin: 0; color: #c3cfde; }
+.viz-figures strong { display: inline-block; font-weight: 800; letter-spacing: -0.045em; line-height: 1; font-variant-numeric: tabular-nums; }
+.viz-figures .viz-total { margin-right: auto; font-size: 1.05rem; font-weight: 600; }
+.viz-total strong {
   margin-right: 6px;
   padding-right: 0.06em;
   font-size: clamp(3.2rem, 7.4vw, 5.2rem);
@@ -882,9 +883,9 @@ html:not(.js) .job-dot { background: var(--blue); }
   background-clip: text;
   color: transparent;
 }
-.attack-other { padding: 14px 18px; border-radius: 16px; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1); font-size: 0.92rem; }
-.attack-other strong { margin-right: 4px; font-size: 1.7rem; color: #fff; }
-.attack-scale figcaption { margin-top: 14px; text-wrap: balance; color: #a8b6c8; font-size: 0.88rem; }
+.viz-other { padding: 14px 18px; border-radius: 16px; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1); font-size: 0.92rem; }
+.viz-other strong { margin-right: 4px; font-size: 1.7rem; color: #fff; }
+.viz figcaption { margin-top: 14px; text-wrap: balance; color: #a8b6c8; font-size: 0.88rem; }
 .dot-field { display: block; width: 100%; height: auto; }
 .dot-field--narrow { display: none; }
 .dot-dim { opacity: 0.2; }
@@ -897,6 +898,85 @@ html.js .attack-scale.reveal:not(.visible) .dot-lit { transform: scaleX(0); }
 @keyframes dot-sweep { from { transform: translateX(-100%); } 45%, to { transform: translateX(500%); } }
 .dot-glow { opacity: 0; transition: opacity 0.3s ease; }
 .dot-field:hover .dot-glow { opacity: 0.9; }
+
+/* Capture-the-flag board (_includes/viz-flags.html). */
+.flag-board .viz-total strong { font-size: 3.4rem; }
+.flags { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 8px; }
+.flag {
+  display: grid;
+  place-items: center;
+  height: 38px;
+  border-radius: 10px;
+  border: 1px dashed rgba(148, 163, 184, 0.28);
+  color: rgba(148, 163, 184, 0.4);
+}
+.flag .i { width: 18px; height: 18px; }
+.flag--got {
+  border: 1px solid rgba(124, 196, 255, 0.35);
+  background: linear-gradient(135deg, rgba(56, 189, 248, 0.32), rgba(99, 102, 241, 0.32));
+  color: #d6eeff;
+  box-shadow: 0 0 18px rgba(77, 163, 255, 0.22);
+  transition: opacity 0.35s ease, transform 0.45s var(--ease);
+}
+.flag--got .i { filter: drop-shadow(0 0 5px rgba(124, 196, 255, 0.7)); }
+html.js .flag-board.reveal:not(.visible) .flag--got { opacity: 0.15; transform: scale(0.6); }
+.flag-board.is-lighting .flag--got { transition-delay: calc(var(--n, 0) * 80ms + 250ms); }
+.flag--got:hover { transform: translateY(-3px) rotate(-5deg) scale(1.08); }
+
+/* Firewall failover (_includes/viz-failover.html). */
+.failover { display: flex; flex-direction: column; }
+.failover-map { position: relative; flex: 1; display: grid; grid-template-columns: auto auto auto; justify-content: space-between; align-items: center; min-height: 164px; }
+.failover-lines { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.failover-lines path { fill: none; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.fo-track { stroke: rgba(148, 163, 184, 0.22); stroke-width: 2; }
+.fo-link { stroke: rgba(148, 163, 184, 0.35); stroke-width: 2; stroke-dasharray: 1 7; }
+.fo-flow { stroke: #4da3ff; stroke-width: 3; stroke-dasharray: 3 13; filter: drop-shadow(0 0 4px rgba(77, 163, 255, 0.9)); animation: fo-flow 0.7s linear infinite; transition: opacity 0.35s ease; }
+.fo-flow--backup, .is-down .fo-flow--primary { opacity: 0; }
+.is-down .fo-flow--backup { opacity: 1; }
+@keyframes fo-flow { to { stroke-dashoffset: -16; } }
+/* The top padding matches the label below, so the icon sits level with the line. */
+.fo-end { position: relative; display: grid; justify-items: center; gap: 8px; padding-top: calc(1.5em + 8px); color: #c3cfde; font-size: 0.82rem; font-weight: 600; line-height: 1.5; }
+.fo-end .project-icon { background: #14233c; }
+.fo-walls { position: relative; display: grid; gap: 26px; }
+.fo-wall {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 132px;
+  padding: 10px 14px;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: #101a2c;
+  color: #a8b6c8;
+  font-size: 0.9rem;
+  font-weight: 700;
+  line-height: 1.25;
+  transition: border-color 0.35s ease, background 0.35s ease, color 0.35s ease, box-shadow 0.35s ease;
+}
+.fo-wall .i { width: 22px; height: 22px; flex: none; }
+@media (max-width: 360px) { .fo-wall .i { display: none; } }
+.fo-wall small { display: block; font-size: 0.78rem; font-weight: 600; opacity: 0.9; }
+.failover:not(.is-down) .fo-wall--primary, .is-down .fo-wall--backup { border-color: rgba(74, 222, 128, 0.55); background: #0f2a2a; color: #86efac; box-shadow: 0 0 22px rgba(34, 197, 94, 0.22); }
+.is-down .fo-wall--primary { border-color: rgba(248, 113, 113, 0.6); background: #2c1620; color: #fca5a5; }
+.failover-foot { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-top: 18px; }
+.viz .failover-foot figcaption { margin: 0; }
+.failover-btn {
+  flex: none;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid rgba(124, 196, 255, 0.35);
+  border-radius: 999px;
+  background: rgba(124, 196, 255, 0.12);
+  color: #cfe8ff;
+  font: inherit;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s var(--ease);
+}
+.failover-btn:hover { background: rgba(124, 196, 255, 0.22); }
+.failover-btn:active { transform: scale(0.97); }
+html:not(.js) .failover-btn { display: none; }
 
 /* ---------- Skills ---------- */
 .skill-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
@@ -1225,12 +1305,18 @@ html.sk-arriving .hero .reveal { transition-delay: calc(0.75s + var(--i, 0) * 90
   .job-card { padding: 20px 18px; }
   .job h3 { font-size: 1.15rem; }
   .project-feature h3 { font-size: 1.5rem; }
-  .attack-scale { margin-inline: -8px; padding: 20px 16px 16px; border-radius: 18px; }
-  .attack-total { flex-basis: 100%; }
-  .attack-total strong { display: block; margin-bottom: 6px; }
-  .attack-figures { gap: 10px; }
-  .attack-other { flex: 1 1 0; padding: 12px 14px; font-size: 0.88rem; white-space: nowrap; }
-  .attack-other strong { display: block; margin-bottom: 4px; }
+  .viz { margin-inline: -8px; padding: 20px 16px 16px; border-radius: 18px; }
+  .flag-board .viz-figures { flex-wrap: nowrap; }
+  .flag-board .viz-total { flex-basis: auto; }
+  .flag-board .viz-other { flex: none; }
+  .flags { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .fo-wall { min-width: 0; gap: 8px; padding: 9px 11px; }
+  .failover-foot { flex-direction: column; align-items: stretch; }
+  .viz-total { flex-basis: 100%; }
+  .viz-total strong { display: block; margin-bottom: 6px; }
+  .viz-figures { gap: 10px; }
+  .viz-other { flex: 1 1 0; padding: 12px 14px; font-size: 0.88rem; white-space: nowrap; }
+  .viz-other strong { display: block; margin-bottom: 4px; }
   .dot-field--wide { display: none; }
   .dot-field--narrow { display: block; }
   .project-lead .btn { align-self: stretch; }
@@ -1244,7 +1330,8 @@ html.sk-arriving .hero .reveal { transition-delay: calc(0.75s + var(--i, 0) * 90
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .reveal, .photo-card.reveal { opacity: 1; transform: none; transition: none; }
-  .blob, .ticker-track, .float-badge, .scroll-hint span, .status-dot::after, .live-dot::after, .attack-scale.visible .dot-sweep { animation: none; }
+  .blob, .ticker-track, .float-badge, .scroll-hint span, .status-dot::after, .live-dot::after, .attack-scale.visible .dot-sweep, .fo-flow { animation: none; }
+  .flag--got, .fo-flow, .fo-wall { transition: none; }
   .btn, .btn .i, .cert-card, .project, .stat-tile, .skill-card, .photo-frame, .now-item, .to-top, .copy-email, .section-link, .copy-toast, .nav, .cert-chip, .nav-pill, .job-dot, .to-top-ring circle { transition: none; }
   .section-head.landed::before, .section-head.landed .kicker span:not(.live-dot) { animation: none; }
 }
@@ -1259,9 +1346,14 @@ html.sk-arriving .hero .reveal { transition-delay: calc(0.75s + var(--i, 0) * 90
   .dark-band, .contact-card { background: #fff !important; color: #111 !important; box-shadow: none; }
   .dark-band h2, .project h3, .contact h2 { color: #111 !important; }
   .project, .project-points li, .tags li, .contact p { color: #333 !important; background: #fff !important; border-color: #ccc !important; }
-  .grad-text, .stat-num, .attack-total strong { color: #111; background: none; }
-  .attack-scale, .attack-other { background: none; border-color: #ccc; }
-  .attack-scale p, .attack-scale strong, .attack-scale figcaption { color: #333; }
+  .grad-text, .stat-num, .viz-total strong { color: #111; background: none; }
+  .viz, .viz-other { background: none; border-color: #ccc; }
+  .viz p, .viz strong, .viz figcaption { color: #333; }
+  .failover { display: none; }
+  .viz { break-inside: avoid; }
+  /* Captured flags print dark and solid, even if the board was never scrolled into view. */
+  .flags .flag--got { opacity: 1 !important; transform: none !important; background: none; border-color: #333; box-shadow: none; color: #111; }
+  .flag--got .i { filter: none; }
   .dot-lit { transform: none !important; }
 }
 

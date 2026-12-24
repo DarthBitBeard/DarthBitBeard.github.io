@@ -1,0 +1,26 @@
+{%- comment -%}
+Firewall failover, drawn from what the home lab card already says. It is a
+generic picture on purpose: no real addresses, names or network layout.
+script.js plays it once when it scrolls into view and runs the button.
+{%- endcomment -%}
+<figure class="viz failover reveal" id="failover">
+  <div class="failover-map" aria-hidden="true">
+    <svg class="failover-lines" viewBox="0 0 100 100" preserveAspectRatio="none" focusable="false">
+      <path class="fo-link" d="M50 24V76"/>
+      <path class="fo-track" d="M10 50C28 50 28 24 50 24S72 50 90 50"/>
+      <path class="fo-track" d="M10 50C28 50 28 76 50 76S72 50 90 50"/>
+      <path class="fo-flow fo-flow--primary" d="M10 50C28 50 28 24 50 24S72 50 90 50"/>
+      <path class="fo-flow fo-flow--backup" d="M10 50C28 50 28 76 50 76S72 50 90 50"/>
+    </svg>
+    <div class="fo-end"><span class="project-icon"><svg class="i"><use href="#i-globe"/></svg></span>Internet</div>
+    <div class="fo-walls">
+      <div class="fo-wall fo-wall--primary"><svg class="i"><use href="#i-shield"/></svg><span>Primary<small data-up="Active" data-down="Offline">Active</small></span></div>
+      <div class="fo-wall fo-wall--backup"><svg class="i"><use href="#i-shield"/></svg><span>Backup<small data-up="Standby" data-down="Active">Standby</small></span></div>
+    </div>
+    <div class="fo-end"><span class="project-icon"><svg class="i"><use href="#i-network"/></svg></span>Home lab</div>
+  </div>
+  <div class="failover-foot">
+    <figcaption><span class="fo-status">Two firewalls share one address, so either can carry the traffic</span></figcaption>
+    <button class="failover-btn" type="button">Take the primary down</button>
+  </div>
+</figure>
