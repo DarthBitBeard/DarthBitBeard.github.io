@@ -854,6 +854,50 @@ html:not(.js) .job-dot { background: var(--blue); }
 .project-link:hover { color: #fff; }
 .project-link:hover .i { transform: translateX(4px); }
 
+/* The lead project: the honeypot's numbers over a field of dots, one for every
+   100 attacks (_includes/dot-field.html). */
+.project-lead .project-head .live-dot { margin-left: 2px; }
+.project-lead .project-points { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 32px; }
+.project-lead .btn { align-self: flex-start; margin-top: 16px; }
+.attack-scale {
+  margin: 6px 0 26px;
+  padding: 26px 28px 20px;
+  border-radius: 22px;
+  border: 1px solid rgba(124, 196, 255, 0.18);
+  background:
+    radial-gradient(70% 90% at 15% 0%, rgba(56, 189, 248, 0.14), transparent 70%),
+    radial-gradient(60% 90% at 100% 100%, rgba(99, 102, 241, 0.2), transparent 70%),
+    rgba(4, 9, 18, 0.5);
+}
+.attack-figures { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 14px; margin-bottom: 22px; }
+.attack-figures p { margin: 0; color: #c3cfde; }
+.attack-figures strong { display: inline-block; font-weight: 800; letter-spacing: -0.045em; line-height: 1; font-variant-numeric: tabular-nums; }
+.attack-figures .attack-total { margin-right: auto; font-size: 1.05rem; font-weight: 600; }
+.attack-total strong {
+  margin-right: 6px;
+  padding-right: 0.06em;
+  font-size: clamp(3.2rem, 7.4vw, 5.2rem);
+  background: linear-gradient(120deg, #4da3ff 0%, #7cc4ff 45%, #a5b4fc 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.attack-other { padding: 14px 18px; border-radius: 16px; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1); font-size: 0.92rem; }
+.attack-other strong { margin-right: 4px; font-size: 1.7rem; color: #fff; }
+.attack-scale figcaption { margin-top: 14px; text-wrap: balance; color: #a8b6c8; font-size: 0.88rem; }
+.dot-field { display: block; width: 100%; height: auto; }
+.dot-field--narrow { display: none; }
+.dot-dim { opacity: 0.2; }
+/* The dots light up from left to right, then a light sweeps across now and then. */
+.dot-lit { transform-box: fill-box; transform-origin: 0 50%; transition: transform 1.8s cubic-bezier(0.3, 0.6, 0.2, 1) 0.15s; }
+html.js .attack-scale.reveal:not(.visible) .dot-lit { transform: scaleX(0); }
+.dot-sweep { transform-box: fill-box; transform: translateX(-100%); }
+.attack-scale.visible .dot-sweep { animation: dot-sweep 7s linear 1.8s infinite; }
+.attack-scale:hover .dot-sweep { animation-play-state: paused; }
+@keyframes dot-sweep { from { transform: translateX(-100%); } 45%, to { transform: translateX(500%); } }
+.dot-glow { opacity: 0; transition: opacity 0.3s ease; }
+.dot-field:hover .dot-glow { opacity: 0.9; }
+
 /* ---------- Skills ---------- */
 .skill-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
 .skill-card {
@@ -1112,6 +1156,7 @@ html.sk-arriving .hero .reveal { transition-delay: calc(0.75s + var(--i, 0) * 90
   .bento, .skill-grid { grid-template-columns: 1fr; }
   .project-feature { grid-column: auto; }
   .project-feature .project-points { columns: 1; }
+  .project-lead .project-points { grid-template-columns: 1fr; }
   .section { padding: 80px 0; }
   .timeline::before, .timeline::after { left: 7px; }
   .job { grid-template-columns: 1fr; padding-left: 28px; }
@@ -1180,6 +1225,15 @@ html.sk-arriving .hero .reveal { transition-delay: calc(0.75s + var(--i, 0) * 90
   .job-card { padding: 20px 18px; }
   .job h3 { font-size: 1.15rem; }
   .project-feature h3 { font-size: 1.5rem; }
+  .attack-scale { margin-inline: -8px; padding: 20px 16px 16px; border-radius: 18px; }
+  .attack-total { flex-basis: 100%; }
+  .attack-total strong { display: block; margin-bottom: 6px; }
+  .attack-figures { gap: 10px; }
+  .attack-other { flex: 1 1 0; padding: 12px 14px; font-size: 0.88rem; white-space: nowrap; }
+  .attack-other strong { display: block; margin-bottom: 4px; }
+  .dot-field--wide { display: none; }
+  .dot-field--narrow { display: block; }
+  .project-lead .btn { align-self: stretch; }
   .education ul { margin-left: 0; flex-direction: column; }
   .contact-card { padding: 52px 20px; border-radius: 26px; }
   .contact-email { padding: 14px 20px; }
@@ -1190,7 +1244,7 @@ html.sk-arriving .hero .reveal { transition-delay: calc(0.75s + var(--i, 0) * 90
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .reveal, .photo-card.reveal { opacity: 1; transform: none; transition: none; }
-  .blob, .ticker-track, .float-badge, .scroll-hint span, .status-dot::after, .live-dot::after { animation: none; }
+  .blob, .ticker-track, .float-badge, .scroll-hint span, .status-dot::after, .live-dot::after, .attack-scale.visible .dot-sweep { animation: none; }
   .btn, .btn .i, .cert-card, .project, .stat-tile, .skill-card, .photo-frame, .now-item, .to-top, .copy-email, .section-link, .copy-toast, .nav, .cert-chip, .nav-pill, .job-dot, .to-top-ring circle { transition: none; }
   .section-head.landed::before, .section-head.landed .kicker span:not(.live-dot) { animation: none; }
 }
@@ -1205,7 +1259,10 @@ html.sk-arriving .hero .reveal { transition-delay: calc(0.75s + var(--i, 0) * 90
   .dark-band, .contact-card { background: #fff !important; color: #111 !important; box-shadow: none; }
   .dark-band h2, .project h3, .contact h2 { color: #111 !important; }
   .project, .project-points li, .tags li, .contact p { color: #333 !important; background: #fff !important; border-color: #ccc !important; }
-  .grad-text, .stat-num { color: #111; background: none; }
+  .grad-text, .stat-num, .attack-total strong { color: #111; background: none; }
+  .attack-scale, .attack-other { background: none; border-color: #ccc; }
+  .attack-scale p, .attack-scale strong, .attack-scale figcaption { color: #333; }
+  .dot-lit { transform: none !important; }
 }
 
 /* ---------- 404 page ---------- */

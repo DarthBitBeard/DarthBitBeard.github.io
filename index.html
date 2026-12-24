@@ -208,8 +208,48 @@
       <div class="bento">
         {%- assign shown_vol = r.volunteering | where_exp: "v", "v.hidden != true" %}
         {%- assign bento_items = r.projects | concat: shown_vol %}
+        {%- assign lead = bento_items | where: "feature", true | first %}
+        {%- if lead %}
+        <article class="project project-feature project-lead spot reveal">
+          <div class="project-head">
+            <span class="project-icon" aria-hidden="true"><svg class="i"><use href="#i-{{ lead.icon }}"/></svg></span>
+            <p class="project-eyebrow">{{ lead.eyebrow }}</p>
+            <span class="live-dot" aria-hidden="true"></span>
+          </div>
+          <h3>{{ lead.title }}</h3>
+          <ul class="tags" aria-label="Details">
+            {%- assign tags = lead.meta | split: ' | ' %}
+            {%- for t in tags %}
+            <li>{{ t }}</li>
+            {%- endfor %}
+          </ul>
+          {%- if lead.figures %}
+          {%- assign f = lead.figures %}
+          <figure class="attack-scale reveal">
+            <div class="attack-figures">
+              <p class="attack-total"><strong data-count="{{ f.total }}">{{ f.total }}</strong> <span>{{ f.label }}</span></p>
+              {%- for o in f.others %}
+              <p class="attack-other"><strong data-count="{{ o.value }}">{{ o.value }}</strong> <span>{{ o.label }}</span></p>
+              {%- endfor %}
+            </div>
+            {% include dot-field.html id="wide" total=f.total per_dot=f.per_dot cols=160 r="2.8" %}
+            {% include dot-field.html id="narrow" total=f.total per_dot=f.per_dot cols=72 r="3" %}
+            <figcaption>Each dot is {{ f.per_dot }} attacks, as of {{ f.as_of }}</figcaption>
+          </figure>
+          {%- endif %}
+          <ul class="project-points">
+            {%- for b in lead.bullets %}
+            <li>{{ b }}</li>
+            {%- endfor %}
+          </ul>
+          {%- if lead.link_url %}
+          <a class="btn btn-primary" href="{{ lead.link_url }}" target="_blank" rel="noopener">{{ lead.link_label }}<svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg><span class="sr-only"> (opens in a new tab)</span></a>
+          {%- endif %}
+        </article>
+        {%- endif %}
         {%- for proj in bento_items %}
-        <article class="project spot{% if forloop.first %} project-feature{% endif %} reveal">
+        {%- if lead and proj.title == lead.title %}{% continue %}{% endif %}
+        <article class="project spot reveal">
           <div class="project-head">
             <span class="project-icon" aria-hidden="true"><svg class="i"><use href="#i-{{ proj.icon }}"/></svg></span>
             <p class="project-eyebrow">{{ proj.eyebrow }}</p>

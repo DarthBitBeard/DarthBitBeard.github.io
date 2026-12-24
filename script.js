@@ -418,21 +418,27 @@
     var target = parseInt(match[1].replace(/,/g, ""), 10);
     var suffix = match[2] || "";
     var start = null;
+    /* Hold the final width so the text beside the number doesn't move. */
+    el.style.minWidth = el.offsetWidth + "px";
     function show(n) { el.textContent = (grouped ? n.toLocaleString("en-US") : String(n)) + suffix; }
     function tick(now) {
       if (start === null) { start = now; }
       var t = Math.min(1, (now - start) / 1100);
       var eased = 1 - Math.pow(1 - t, 3);
       show(Math.round(target * eased));
-      if (t < 1) { window.requestAnimationFrame(tick); }
+      if (t < 1) { window.requestAnimationFrame(tick); } else { el.style.minWidth = ""; }
     }
     show(0);
     window.requestAnimationFrame(tick);
   }
 
-  /* Count up stat numbers when common.js reveals them. */
+  /* Count up stat numbers when common.js reveals them. A number in a block with
+     its own reveal waits for that one, not for the card around it. */
   document.addEventListener("lb:reveal", function (event) {
-    if (!reduceMotion) { event.target.querySelectorAll("[data-count]").forEach(countUp); }
+    if (reduceMotion) { return; }
+    event.target.querySelectorAll("[data-count]").forEach(function (el) {
+      if (el.closest(".reveal") === event.target) { countUp(el); }
+    });
   });
 
   /* ---------- On phones, fold long bullet lists behind "Show more" ----------
@@ -477,6 +483,17 @@
       var rect = card.getBoundingClientRect();
       card.style.setProperty("--mx", (event.clientX - rect.left) + "px");
       card.style.setProperty("--my", (event.clientY - rect.top) + "px");
+    });
+  });
+
+  /* The honeypot's dots glow around the pointer. */
+  document.querySelectorAll(".dot-field").forEach(function (field) {
+    var glow = field.querySelector(".dot-glow");
+    var box = field.viewBox.baseVal;
+    field.addEventListener("pointermove", function (event) {
+      var rect = field.getBoundingClientRect();
+      glow.setAttribute("cx", ((event.clientX - rect.left) / rect.width * box.width).toFixed(1));
+      glow.setAttribute("cy", ((event.clientY - rect.top) / rect.height * box.height).toFixed(1));
     });
   });
 

@@ -258,7 +258,9 @@ jobs:
           - "Operated and maintained live video production equipment for weekly services and events across six-plus years."
           - "Troubleshot AV issues in real time during live productions."
 
-# The first project is shown as the featured card on the Classic skin.
+# feature: true puts one project in the wide card at the top of the Classic skin's Projects section. Its
+# figures draw the dot field there: one dot for every per_dot counted in total. The Case File skin
+# shows figures.text as a bullet instead, so update the numbers in both places.
 projects:
   - eyebrow: "Home Lab"
     icon: "network"
@@ -273,11 +275,23 @@ projects:
   - eyebrow: "Live Defensive Honeypot"
     icon: "radar"
     title: "T-Pot Honeypot, Attack Telemetry"
+    feature: true
     meta: "Oracle Cloud Always Free | T-Pot, Cowrie, Tanner | Oct 2026 - Present"
     bullets:
       - "Deployed a T-Pot honeypot on an isolated Oracle Cloud Always Free virtual machine, with only decoy services exposed to the internet."
       - "Collects real SSH, SQL, SIP, and HTTP attack telemetry through Cowrie, Dionaea, Sentrypeer, and Tanner, with an attack map showing source countries and service types."
-      - "Logged 402,862 attacks from 834 unique attackers in 60 countries in 24 hours as of December 10, 2026. The public dashboard shows live counts and trends, along with attacker IP addresses, locations, and the credentials they tried."
+      - "The public dashboard shows live counts and trends, along with attacker IP addresses, locations, and the credentials they tried."
+    figures:
+      text: "Logged 402,862 attacks from 834 unique attackers in 60 countries in 24 hours as of December 10, 2026."
+      total: "402,862"
+      label: "attacks in 24 hours"
+      per_dot: 100
+      as_of: "December 10, 2026"
+      others:
+        - value: "834"
+          label: "unique attackers"
+        - value: "60"
+          label: "countries"
     link_url: "https://threat.beardlab.us/display"
     link_label: "View the live attack dashboard"
   - eyebrow: "Offensive Security Practice"
