@@ -1,0 +1,16 @@
+{%- comment -%}
+Capture-the-flag board: one flag for every flag in the event, lit for each one
+captured. include.f is a project's "flags" entry in _data/resume.yml.
+{%- endcomment -%}
+<figure class="viz flag-board reveal">
+  <div class="viz-figures">
+    <p class="viz-total"><strong data-count="{{ include.f.captured }}">{{ include.f.captured }}</strong> <span>of {{ include.f.total }} flags captured</span></p>
+    <p class="viz-other"><strong>{{ include.f.place }}</strong> <span>overall</span></p>
+  </div>
+  <div class="flags" aria-hidden="true">
+    {%- for n in (1..include.f.total) %}
+    <span class="flag{% if n <= include.f.captured %} flag--got{% endif %}"><svg class="i"><use href="#i-flag"/></svg></span>
+    {%- endfor %}
+  </div>
+  <figcaption>{{ include.f.event }}, as a team</figcaption>
+</figure>

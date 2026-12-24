@@ -261,10 +261,13 @@ jobs:
 # feature: true puts one project in the wide card at the top of the Classic skin's Projects section. Its
 # figures draw the dot field there: one dot for every per_dot counted in total. The Case File skin
 # shows figures.text as a bullet instead, so update the numbers in both places.
+# flags draws the capture-the-flag board on a project's card, and visual: failover the firewall
+# animation (both Classic skin only; the bullets say the same for everyone else).
 projects:
   - eyebrow: "Home Lab"
     icon: "network"
     title: "Firewall, DNS, and Infrastructure Security"
+    visual: failover
     meta: "OPNsense | AdGuard | Hyper-V | Self-hosted, ongoing"
     bullets:
       - "Protect the whole home network with a highly available OPNsense firewall cluster, using CARP for seamless failover and Tailscale VPN for secure remote access."
@@ -297,6 +300,11 @@ projects:
   - eyebrow: "Offensive Security Practice"
     icon: "target"
     title: "Hack The Box Labs"
+    flags:
+      event: "BSides Tampa Capture The Flag"
+      captured: 19
+      total: 24
+      place: "11th"
     meta: "May 2026 - Present"
     bullets:
       - "Placed 11th overall as a team in the BSides Tampa Capture The Flag, capturing 19 of 24 flags, and was named Team MVP (as Beard98)."

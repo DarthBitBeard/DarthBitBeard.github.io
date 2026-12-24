@@ -225,11 +225,11 @@
           </ul>
           {%- if lead.figures %}
           {%- assign f = lead.figures %}
-          <figure class="attack-scale reveal">
-            <div class="attack-figures">
-              <p class="attack-total"><strong data-count="{{ f.total }}">{{ f.total }}</strong> <span>{{ f.label }}</span></p>
+          <figure class="viz attack-scale reveal">
+            <div class="viz-figures">
+              <p class="viz-total"><strong data-count="{{ f.total }}">{{ f.total }}</strong> <span>{{ f.label }}</span></p>
               {%- for o in f.others %}
-              <p class="attack-other"><strong data-count="{{ o.value }}">{{ o.value }}</strong> <span>{{ o.label }}</span></p>
+              <p class="viz-other"><strong data-count="{{ o.value }}">{{ o.value }}</strong> <span>{{ o.label }}</span></p>
               {%- endfor %}
             </div>
             {% include dot-field.html id="wide" total=f.total per_dot=f.per_dot cols=160 r="2.8" %}
@@ -261,6 +261,12 @@
             <li>{{ t }}</li>
             {%- endfor %}
           </ul>
+          {%- if proj.visual == "failover" %}
+          {% include viz-failover.html %}
+          {%- endif %}
+          {%- if proj.flags %}
+          {% include viz-flags.html f=proj.flags %}
+          {%- endif %}
           <ul class="project-points">
             {%- for b in proj.bullets %}
             <li>{{ b }}</li>
