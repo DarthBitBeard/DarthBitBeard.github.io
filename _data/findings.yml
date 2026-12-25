@@ -1,0 +1,160 @@
+# The honeypot findings page (honeypot.html).
+#
+# These figures are a dated snapshot, not live: the conclusions were written
+# about this week, so they should not change underneath the text. To refresh
+# them, take a new snapshot and rewrite the conclusions to match.
+#
+# Never add attacker or honeypot IP addresses here.
+# Text fields are inserted as HTML: write & as &amp;.
+
+title: "What 2.65 million attacks look like"
+description: "One week of attacks on Landon Beard's honeypot: when they came, where from, what they went after, and what to do about it."
+intro: "I run a honeypot, a decoy server that exists to be attacked. This is one week of what it recorded, what the numbers show, and what to do about each finding."
+snapshot: 2026-12-24
+dates: "December 17 to 24, 2026"
+
+week:
+  total: "2,650,240"
+  high: 49500
+  high_text: "49,500"
+  high_label: "busiest hour, Thursday 9 PM"
+  low: 6038
+  low_text: "6,038"
+  low_label: "quietest hour, Tuesday 7 AM"
+
+time:
+  title: "There was no quiet hour"
+  text:
+    - "The slowest hour of the week, 7 AM on Tuesday, still brought 6,038 attacks. That is about 100 a minute."
+    - "At first, 9 PM looked like a nightly rush: it averaged 27,122 attacks, against 15,282 for the other hours. But three big nights caused that. The other four ran from 11,061 to 22,965, so it is not a pattern to plan around."
+  action: "Watch around the clock, and alert on sudden change instead of a fixed number. The busiest hour was eight times the quietest, so one fixed limit would either go off all day or miss the spikes."
+
+country:
+  title: "One machine put Spain at the top of the map"
+  text:
+    - "Spain led every country, with 14,474 attacks in a day. A single address sent 14,220 of them, a quarter of everything on the map. Without it, Spain would rank 31st."
+  action: "Block addresses for what they do, not for the country they are in. A rule against Spain would mostly have stopped one machine, while shutting out every real visitor there."
+  map_total: 57215
+  one_address: 14220
+  rows: # "one" is the part sent by the single address
+    - { name: "Spain", value: 14474, text: "14,474", one: 14220 }
+    - { name: "United States", value: 6715, text: "6,715" }
+    - { name: "Germany", value: 5566, text: "5,566" }
+    - { name: "United Kingdom", value: 3167, text: "3,167" }
+    - { name: "Vietnam", value: 2412, text: "2,412" }
+
+service:
+  title: "Four in five went after a login"
+  text:
+    - "The dashboard ties 84,544 of the day's attacks to a named decoy. Of those, 68,196 hit remote desktop, SSH and Telnet, or another service that asks for a login. The website decoys drew 1,418."
+  action: "Keep remote desktop and SSH off the open internet. Put them behind a VPN and require multi-factor sign-in."
+  rows: # "login" marks the services that ask for a login
+    - { name: "Remote desktop", value: 33773, text: "33,773", login: true }
+    - { name: "SSH and Telnet", value: 19256, text: "19,256", login: true }
+    - { name: "Logins on other protocols", value: 15167, text: "15,167", login: true }
+    - { name: "Internet phones", value: 9362, text: "9,362" }
+    - { name: "Windows file sharing", value: 2761, text: "2,761" }
+    - { name: "Websites and web apps", value: 1418, text: "1,418" }
+    - { name: "VPNs and firewalls", value: 1084, text: "1,084" }
+    - { name: "Six other kinds", value: 1723, text: "1,723" }
+
+password:
+  title: "Attackers already know the strong-looking passwords"
+  text:
+    - "P@ssw0rd has a capital, lowercase letters, a number, and a symbol, so it passes a common complexity rule. It was still one of the ten most-tried passwords."
+    - "Names were even more predictable. Of the 6,935 tries behind the ten most common logins, 6,091 used the name administrator."
+  action: "Check new passwords against a list of known bad ones, because complexity rules alone let P@ssw0rd through. Disable or rename the built-in administrator account."
+  rows: # typed by attackers; keep them as plain text
+    - { name: "admin", tries: 19 }
+    - { name: "1234", tries: 16 }
+    - { name: "123456", tries: 15 }
+    - { name: "support", tries: 13 }
+    - { name: "password", tries: 11 }
+    - { name: "root", tries: 11 }
+    - { name: "Admin123", tries: 10 }
+    - { name: "P@ssw0rd", tries: 9, passes: true }
+    - { name: "system", tries: 9 }
+
+notes:
+  - "This is one decoy server, so it shows what reached that server, not the whole internet."
+  - "An attack here is one event the dashboard counted. A single machine can account for thousands."
+  - "The hourly chart runs from 2 PM on December 17 to 2 PM on December 24, Eastern time. The other charts cover the 24 hours up to 2:57 PM on December 24."
+  - "The dashboard counted 307,614 attacks that day. It placed 57,215 on the map and tied 84,544 to a named decoy, so those two charts cover part of the total."
+  - "The ten most common logins were all recorded with a name and no password, which helps explain why the password counts are so small."
+  - "One of the ten most-tried passwords was a stray piece of web traffic, so nine are shown."
+  - "An address shows which machine sent the traffic, not who controls it."
+
+# One row per day, midnight to 11 PM Eastern. ~ is outside the seven days.
+days:
+  - day: "Thu 17"
+    long: "Thursday, December 17"
+    total_text: "316,352"
+    covers: 10
+    low_text: "21,693"
+    low_at: "5 PM"
+    high_text: "49,500"
+    high_at: "9 PM"
+    hours: [~, ~, ~, ~, ~, ~, ~, ~, ~, ~, ~, ~, ~, ~, 28697, 42254, 28111, 21693, 35637, 26188, 30219, 49500, 29299, 24754]
+  - day: "Fri 18"
+    long: "Friday, December 18"
+    total_text: "410,322"
+    covers: 24
+    low_text: "8,752"
+    low_at: "9 AM"
+    high_text: "44,437"
+    high_at: "7 PM"
+    hours: [24737, 22158, 21930, 22976, 28665, 27087, 20923, 24179, 11249, 8752, 10899, 16409, 11106, 15287, 9813, 9495, 11547, 13139, 10773, 44437, 12692, 11522, 11596, 8951]
+  - day: "Sat 19"
+    long: "Saturday, December 19"
+    total_text: "387,541"
+    covers: 24
+    low_text: "8,106"
+    low_at: "5 AM"
+    high_text: "41,070"
+    high_at: "12 PM"
+    hours: [12224, 9971, 23697, 14024, 26797, 8106, 13828, 12896, 20114, 21813, 17054, 24455, 41070, 12149, 19283, 12257, 10325, 12400, 15371, 16660, 10310, 11061, 10324, 11352]
+  - day: "Sun 20"
+    long: "Sunday, December 20"
+    total_text: "367,002"
+    covers: 24
+    low_text: "8,161"
+    low_at: "7 PM"
+    high_text: "39,716"
+    high_at: "9 PM"
+    hours: [11473, 8585, 23989, 10224, 10190, 9752, 9626, 19394, 13022, 15574, 13787, 10702, 21876, 14754, 9381, 22470, 17748, 19184, 13512, 8161, 10114, 39716, 15625, 18143]
+  - day: "Mon 21"
+    long: "Monday, December 21"
+    total_text: "393,220"
+    covers: 24
+    low_text: "7,288"
+    low_at: "7 PM"
+    high_text: "43,715"
+    high_at: "9 PM"
+    hours: [15098, 14442, 31109, 15866, 16286, 11063, 11990, 13658, 18092, 17176, 32939, 15007, 13094, 10773, 10226, 13132, 21510, 8404, 16654, 7288, 9823, 43715, 15783, 10092]
+  - day: "Tue 22"
+    long: "Tuesday, December 22"
+    total_text: "261,138"
+    covers: 24
+    low_text: "6,038"
+    low_at: "7 AM"
+    high_text: "26,732"
+    high_at: "4 AM"
+    hours: [10935, 10063, 7143, 11975, 26732, 13094, 6533, 6038, 6902, 9139, 8297, 9218, 10758, 13365, 10640, 10233, 11823, 12551, 11123, 11263, 10967, 11374, 9046, 11926]
+  - day: "Wed 23"
+    long: "Wednesday, December 23"
+    total_text: "339,109"
+    covers: 24
+    low_text: "7,120"
+    low_at: "1 AM"
+    high_text: "33,787"
+    high_at: "9 AM"
+    hours: [11800, 7120, 8812, 7697, 8689, 16889, 16994, 12074, 25719, 33787, 17622, 13137, 14007, 10772, 11224, 15447, 10659, 15418, 12151, 8097, 10757, 22965, 15012, 12260]
+  - day: "Thu 24"
+    long: "Thursday, December 24"
+    total_text: "175,556"
+    covers: 14
+    low_text: "9,286"
+    low_at: "6 AM"
+    high_text: "26,995"
+    high_at: "1 AM"
+    hours: [20056, 26995, 11863, 9975, 10287, 10689, 9286, 13565, 11089, 9787, 11652, 9914, 9318, 11080, ~, ~, ~, ~, ~, ~, ~, ~, ~, ~]

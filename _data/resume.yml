@@ -306,6 +306,8 @@ projects:
     honeypot_figures: "Logged [honeypot_total] attacks from [honeypot_attackers] unique attackers in [honeypot_countries] countries in 24 hours as of [honeypot_date]."
     link_url: "https://threat.beardlab.us/display"
     link_label: "View the live attack dashboard"
+    page_url: "honeypot.html"
+    page_label: "Read what the attacks show"
   - eyebrow: "Offensive Security Practice"
     icon: "target"
     title: "Hack The Box Labs"

@@ -1,0 +1,319 @@
+---
+# Words and figures come from _data/findings.yml. Styles: honeypot.css.
+---
+{%- assign r = site.data.resume -%}
+{%- assign p = r.person -%}
+{%- assign f = site.data.findings -%}
+{%- assign v = site.time | date: '%s' -%}
+{%- assign dashboard = r.projects | where: "feature", true | map: "link_url" | first -%}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{% include csp.html %}
+<title>{{ f.title }} | {{ p.name }}</title>
+<meta name="description" content="{{ f.description }}">
+<link rel="canonical" href="{{ site.url }}/honeypot.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="{{ p.name }}">
+<meta property="og:title" content="{{ f.title }}">
+<meta property="og:description" content="{{ f.description }}">
+<meta property="og:url" content="{{ site.url }}/honeypot.html">
+<meta property="og:image" content="{{ site.url }}/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{{ p.name }}, {{ p.title }}, {{ p.field }}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#070c16">
+<script src="head.js?v={{ v }}" data-skin="none"></script>
+<link rel="preload" href="fonts/inter-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css?v={{ v }}">
+<link rel="stylesheet" href="honeypot.css?v={{ v }}">
+<script src="common.js?v={{ v }}" defer></script>
+<script src="script.js?v={{ v }}" defer></script>
+<script src="honeypot.js?v={{ v }}" defer></script>
+</head>
+<body>
+{% include icons.html %}
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
+
+<header class="nav" id="topNav">
+  <nav class="nav-inner" aria-label="Main navigation">
+    <a class="logo" href="./"><span class="logo-mark" aria-hidden="true">LB</span><span class="logo-text">{{ p.name }}</span></a>
+    <div class="nav-links" id="navLinks">
+      <a href="./#about">About</a>
+      <a href="./#certifications">Certifications</a>
+      <a href="./#experience">Experience</a>
+      <a href="./#projects">Projects</a>
+      <a href="./#skills">Skills</a>
+      <a class="nav-links-mobile" href="mailto:{{ p.email }}">Email me</a>
+    </div>
+    <button class="icon-btn theme-toggle" id="themeToggle" type="button" aria-pressed="false" aria-label="Switch to dark mode" title="Toggle dark mode">
+      <svg class="i i-moon" aria-hidden="true"><use href="#i-moon"/></svg>
+      <svg class="i i-sun" aria-hidden="true"><use href="#i-sun"/></svg>
+    </button>
+    <button class="icon-btn menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="navLinks" aria-label="Open menu"><span class="menu-icon" aria-hidden="true"></span></button>
+    <a class="nav-cta" href="mailto:{{ p.email }}"><svg class="i" aria-hidden="true"><use href="#i-mail"/></svg>Email me</a>
+  </nav>
+</header>
+
+<main id="main">
+  <section class="section dark-band hp-top" id="top">
+    <div class="dark-band-bg" aria-hidden="true"></div>
+    <div class="wrap">
+      <div class="hp-head">
+        <p class="kicker">Honeypot findings, {{ f.dates }}</p>
+        <h1>{{ f.title }}</h1>
+        <p class="section-intro">{{ f.intro }}</p>
+      </div>
+
+      <figure class="viz heat reveal">
+        <div class="viz-figures">
+          <p class="viz-total"><strong>{{ f.week.total }}</strong> <span>attacks in seven days</span></p>
+          <div class="viz-others">
+            <p class="viz-other"><strong>{{ f.week.high_text }}</strong> <span>{{ f.week.high_label }}</span></p>
+            <p class="viz-other"><strong>{{ f.week.low_text }}</strong> <span>{{ f.week.low_label }}</span></p>
+          </div>
+        </div>
+        <div class="heat-plot" id="heatPlot">
+          <table class="heat-grid" id="heatGrid">
+            <caption class="sr-only">Attacks in each hour, {{ f.dates }}, Eastern time</caption>
+            <thead>
+              <tr>
+                <td></td>
+                {%- for h in (0..23) %}
+                {%- assign h12 = h | modulo: 12 %}{% if h12 == 0 %}{% assign h12 = 12 %}{% endif %}
+                {%- if h < 12 %}{% assign half = "AM" %}{% else %}{% assign half = "PM" %}{% endif %}
+                {%- assign show = h | modulo: 6 %}
+                <th scope="col"{% if show == 0 %} class="tick"{% endif %}><span{% unless show == 0 %} class="sr-only"{% endunless %}>{{ h12 }} {{ half }}</span></th>
+                {%- endfor %}
+              </tr>
+            </thead>
+            <tbody>
+              {%- for d in f.days %}
+              <tr>
+                <th scope="row">{{ d.day }}</th>
+                {%- for n in d.hours %}
+                {%- if n %}
+                {%- assign step = n | divided_by: 10000 | plus: 1 | at_most: 5 %}
+                <td class="h{{ step }}{% if n == f.week.high %} is-high{% elsif n == f.week.low %} is-low{% endif %}"><span class="sr-only">{{ n }}</span></td>
+                {%- else %}
+                <td class="h0"></td>
+                {%- endif %}
+                {%- endfor %}
+              </tr>
+              {%- endfor %}
+            </tbody>
+          </table>
+        </div>
+        <div class="heat-key" aria-hidden="true">
+          <span>Attacks an hour</span>
+          <ul>
+            <li><i class="h1"></i>under 10,000</li>
+            <li><i class="h2"></i>10,000s</li>
+            <li><i class="h3"></i>20,000s</li>
+            <li><i class="h4"></i>30,000s</li>
+            <li><i class="h5"></i>40,000 or more</li>
+          </ul>
+        </div>
+        <figcaption>Each square is one hour, Eastern time, {{ f.dates }}. The busiest and quietest hours are outlined.</figcaption>
+        <details class="chart-data">
+          <summary>See each day's numbers</summary>
+          <div class="table-scroll" tabindex="0" role="region" aria-label="Attacks by day">
+            <table>
+              <thead><tr><th scope="col">Day</th><th scope="col">Hours covered</th><th scope="col">Attacks</th><th scope="col">Quietest hour</th><th scope="col">Busiest hour</th></tr></thead>
+              <tbody>
+                {%- for d in f.days %}
+                <tr><th scope="row">{{ d.long }}</th><td>{{ d.covers }}</td><td>{{ d.total_text }}</td><td>{{ d.low_text }} at {{ d.low_at }}</td><td>{{ d.high_text }} at {{ d.high_at }}</td></tr>
+                {%- endfor %}
+              </tbody>
+            </table>
+          </div>
+        </details>
+      </figure>
+
+      <div class="hp-two reveal">
+        <div>
+          <h2>{{ f.time.title }}</h2>
+          {%- for t in f.time.text %}
+          <p>{{ t }}</p>
+          {%- endfor %}
+        </div>
+        {% include finding-action.html text=f.time.action %}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="country">
+    <div class="wrap hp-finding">
+      <div class="hp-words reveal">
+        <h2>{{ f.country.title }}</h2>
+        {%- for t in f.country.text %}
+        <p>{{ t }}</p>
+        {%- endfor %}
+        {% include finding-action.html text=f.country.action %}
+      </div>
+      <figure class="viz viz--solid share reveal">
+        <p class="chart-title">One address sent a quarter of the attacks on the map</p>
+        {% include dot-share.html id="wide" total=f.country.map_total part=f.country.one_address per_dot=100 rows=11 %}
+        {% include dot-share.html id="narrow" total=f.country.map_total part=f.country.one_address per_dot=100 rows=22 %}
+        <ul class="key" aria-hidden="true">
+          <li><i class="one"></i>The one address</li>
+          <li><i class="rest"></i>Every other address</li>
+        </ul>
+        {%- assign top = f.country.rows | first %}
+        <table class="bars">
+          <caption>Top five countries, attacks in 24 hours</caption>
+          <tbody>
+            {%- for row in f.country.rows %}
+            {%- assign w = row.value | times: 100.0 | divided_by: top.value | round: 2 %}
+            <tr>
+              <th scope="row">{{ row.name }}</th>
+              <td class="bar" aria-hidden="true">
+                <svg width="100%" height="14">
+                  {%- if row.one %}
+                  {%- assign one = row.one | times: 100.0 | divided_by: top.value | round: 2 %}
+                  <rect class="one" width="{{ one | minus: 0.7 }}%" height="14"/>
+                  <svg x="{{ one }}%" width="{{ w | minus: one }}%" height="14"><rect class="rest" width="100%" height="14" rx="3"/></svg>
+                  {%- else %}
+                  <svg width="{{ w }}%" height="14"><rect class="rest" width="100%" height="14" rx="4"/><rect class="rest" width="6" height="14"/></svg>
+                  {%- endif %}
+                </svg>
+              </td>
+              <td class="num">{{ row.text }}</td>
+            </tr>
+            {%- endfor %}
+          </tbody>
+        </table>
+        <figcaption>Each dot is 100 attacks, in the 24 hours to December 24, 2026. Countries by <a href="https://db-ip.com" target="_blank" rel="noopener">DB-IP<span class="sr-only"> (opens in a new tab)</span></a>.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section band" id="logins">
+    <div class="wrap hp-finding hp-finding--flip">
+      <div class="hp-words reveal">
+        <h2>{{ f.service.title }}</h2>
+        {%- for t in f.service.text %}
+        <p>{{ t }}</p>
+        {%- endfor %}
+        {% include finding-action.html text=f.service.action %}
+      </div>
+      <figure class="viz viz--solid reveal">
+        <p class="chart-title">What attackers went after</p>
+        <ul class="key" aria-hidden="true">
+          <li><i class="rest"></i>Asks for a login</li>
+          <li><i class="quiet"></i>Everything else</li>
+        </ul>
+        {%- assign top = f.service.rows | first %}
+        <table class="bars bars--wide">
+          <caption class="sr-only">Attacks by kind of decoy in 24 hours</caption>
+          <tbody>
+            {%- for row in f.service.rows %}
+            {%- assign w = row.value | times: 100.0 | divided_by: top.value | round: 2 %}
+            {%- if row.login %}{% assign tone = "rest" %}{% else %}{% assign tone = "quiet" %}{% endif %}
+            <tr>
+              <th scope="row">{{ row.name }}</th>
+              <td class="bar" aria-hidden="true"><svg width="100%" height="16"><svg width="{{ w }}%" height="16"><rect class="{{ tone }}" width="100%" height="16" rx="4"/><rect class="{{ tone }}" width="6" height="16"/></svg></svg></td>
+              <td class="num">{{ row.text }}</td>
+            </tr>
+            {%- endfor %}
+          </tbody>
+        </table>
+        <figcaption>Attacks the dashboard ties to a named decoy, in the 24 hours to December 24, 2026.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section" id="passwords">
+    <div class="wrap hp-finding">
+      <div class="hp-words reveal">
+        <h2>{{ f.password.title }}</h2>
+        {%- for t in f.password.text %}
+        <p>{{ t }}</p>
+        {%- endfor %}
+        {% include finding-action.html text=f.password.action %}
+      </div>
+      <figure class="viz viz--solid reveal">
+        <p class="chart-title">Most-tried passwords</p>
+        <ul class="tried">
+          {%- for row in f.password.rows %}
+          <li{% if row.passes %} class="passes"{% endif %}>
+            <code>{{ row.name | escape }}</code>
+            <span>{{ row.tries }} tries</span>
+            {%- if row.passes %}
+            <ul class="rules" aria-label="Rules it passes">
+              {%- assign rules = "Capital,Lowercase,Number,Symbol" | split: "," %}
+              {%- for rule in rules %}
+              <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>{{ rule }}</li>
+              {%- endfor %}
+            </ul>
+            {%- endif %}
+          </li>
+          {%- endfor %}
+        </ul>
+        <figcaption>Tried by attackers in the 24 hours to December 24, 2026.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section band" id="method">
+    <div class="wrap hp-notes reveal">
+      <h2>How to read these numbers</h2>
+      <ul>
+        {%- for n in f.notes %}
+        <li>{{ n }}</li>
+        {%- endfor %}
+      </ul>
+      <div class="hero-ctas">
+        <a class="btn btn-primary" href="{{ dashboard }}" target="_blank" rel="noopener">View the live dashboard<svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg><span class="sr-only"> (opens in a new tab)</span></a>
+        <a class="btn btn-ghost" href="./#projects">See the other projects</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <p class="footer-brand"><span class="logo-mark" aria-hidden="true">LB</span>{{ p.name }}</p>
+        <p>{{ p.title }}, {{ p.field }}</p>
+        <p>{{ p.location }}</p>
+      </div>
+      <nav class="footer-cols" aria-label="Footer">
+        <div>
+          <p class="footer-h">On this page</p>
+          <ul>
+            <li><a href="#top">Attacks by the hour</a></li>
+            <li><a href="#country">Countries</a></li>
+            <li><a href="#logins">Targets</a></li>
+            <li><a href="#passwords">Passwords</a></li>
+            <li><a href="#method">Method</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="footer-h">Elsewhere</p>
+          <ul>
+            <li><a href="./">Main page</a></li>
+            <li><a href="{{ p.linkedin }}" target="_blank" rel="noopener">LinkedIn<span class="sr-only"> (opens in a new tab)</span></a></li>
+            <li><a href="{{ p.github }}" target="_blank" rel="noopener">GitHub<span class="sr-only"> (opens in a new tab)</span></a></li>
+            <li><a href="mailto:{{ p.email }}">Email</a></li>
+          </ul>
+        </div>
+      </nav>
+    </div>
+    <div class="footer-bottom">
+      <p>Figures from <time datetime="{{ f.snapshot | date: '%Y-%m-%d' }}">{{ f.snapshot | date: '%B %-d, %Y' }}</time>.</p>
+    </div>
+  </div>
+</footer>
+<a class="to-top" id="toTop" href="#top" aria-label="Back to top"><svg class="to-top-ring" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24" pathLength="100"/></svg><svg class="i" aria-hidden="true"><use href="#i-arrow-up"/></svg></a>
+</body>
+</html>

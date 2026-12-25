@@ -242,9 +242,14 @@
             <li>{{ b }}</li>
             {%- endfor %}
           </ul>
-          {%- if lead.link_url %}
-          <a class="btn btn-primary" href="{{ lead.link_url }}" target="_blank" rel="noopener">{{ lead.link_label }}<svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg><span class="sr-only"> (opens in a new tab)</span></a>
-          {%- endif %}
+          <div class="lead-links">
+            {%- if lead.page_url %}
+            <a class="btn btn-primary" href="{{ lead.page_url }}">{{ lead.page_label }}<svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            {%- endif %}
+            {%- if lead.link_url %}
+            <a class="btn {% if lead.page_url %}btn-on-dark{% else %}btn-primary{% endif %}" href="{{ lead.link_url }}" target="_blank" rel="noopener">{{ lead.link_label }}<svg class="i" aria-hidden="true"><use href="#i-external"/></svg><span class="sr-only"> (opens in a new tab)</span></a>
+            {%- endif %}
+          </div>
         </article>
         {%- endif %}
         {%- for proj in bento_items %}

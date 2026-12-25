@@ -220,6 +220,9 @@ noindex: true
             <li>{% include fill.html text=proj.honeypot_figures %} Countries by <a href="https://db-ip.com" target="_blank" rel="noopener">DB-IP<span class="sr-only"> (opens in a new tab)</span></a>.</li>
             {%- endif %}
           </ul>
+          {%- if proj.page_url %}
+          <p><a class="project-link" href="{{ proj.page_url }}">{{ proj.page_label }}</a></p>
+          {%- endif %}
           {%- if proj.link_url %}
           <p><a class="project-link" href="{{ proj.link_url }}" target="_blank" rel="noopener">{{ proj.link_label }}<span class="sr-only"> (opens in a new tab)</span></a></p>
           {%- endif %}

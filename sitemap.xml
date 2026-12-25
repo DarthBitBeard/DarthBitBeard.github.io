@@ -1,10 +1,14 @@
 ---
-# Only the main page is listed. casefile.html is a noindex duplicate.
+# The main page and the honeypot findings. casefile.html is a noindex duplicate.
 ---
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>{{ site.url }}/</loc>
     <lastmod>{{ site.time | date: '%Y-%m-%d' }}</lastmod>
+  </url>
+  <url>
+    <loc>{{ site.url }}/honeypot.html</loc>
+    <lastmod>{{ site.data.findings.snapshot | date: '%Y-%m-%d' }}</lastmod>
   </url>
 </urlset>
