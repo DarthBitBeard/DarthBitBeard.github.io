@@ -227,8 +227,10 @@
           <figure class="viz attack-scale reveal">
             <div class="viz-figures">
               <p class="viz-total"><strong data-count="{{ hp.total }}">{{ hp.total }}</strong> <span>attacks in 24 hours</span></p>
-              <p class="viz-other"><strong data-count="{{ hp.attackers }}">{{ hp.attackers }}</strong> <span>unique attackers</span></p>
-              <p class="viz-other"><strong data-count="{{ hp.countries }}">{{ hp.countries }}</strong> <span>countries</span></p>
+              <div class="viz-others">
+                <p class="viz-other"><strong data-count="{{ hp.attackers }}">{{ hp.attackers }}</strong> <span>unique attackers</span></p>
+                <p class="viz-other"><strong data-count="{{ hp.countries }}">{{ hp.countries }}</strong> <span>countries</span></p>
+              </div>
             </div>
             {% include dot-field.html id="wide" total=hp.total per_dot=hp.per_dot cols=160 r="2.8" %}
             {% include dot-field.html id="narrow" total=hp.total per_dot=hp.per_dot cols=72 r="3" %}
