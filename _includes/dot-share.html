@@ -1,0 +1,22 @@
+{%- comment -%}
+A field of dots split in two: include.part of include.total, one dot for every
+include.per_dot, include.rows dots high. The part fills from the left, column by
+column. include.id keeps the SVG ids unique on the page.
+{%- endcomment -%}
+{%- assign ds_dots = include.total | times: 1.0 | divided_by: include.per_dot | round -%}
+{%- assign ds_part = include.part | times: 1.0 | divided_by: include.per_dot | round -%}
+{%- assign ds_cols = ds_dots | divided_by: include.rows -%}
+{%- assign ds_full = ds_part | divided_by: include.rows -%}
+{%- assign ds_rest = ds_part | modulo: include.rows -%}
+{%- assign ds_w = ds_cols | times: 10 -%}
+{%- assign ds_h = include.rows | times: 10 -%}
+{%- assign ds_x = ds_full | times: 10 -%}
+{%- assign ds_y = ds_rest | times: 10 -%}
+<svg class="dot-share dot-share--{{ include.id }}" viewBox="0 0 {{ ds_w }} {{ ds_h }}" aria-hidden="true" focusable="false">
+  <defs>
+    <pattern id="share-{{ include.id }}-rest" width="10" height="10" patternUnits="userSpaceOnUse"><circle class="dot-rest" cx="5" cy="5" r="3"/></pattern>
+    <pattern id="share-{{ include.id }}-one" width="10" height="10" patternUnits="userSpaceOnUse"><circle class="dot-one" cx="5" cy="5" r="3.4"/></pattern>
+  </defs>
+  <path fill="url(#share-{{ include.id }}-rest)" d="M{{ ds_x }} {{ ds_y }}h10V0H{{ ds_w }}V{{ ds_h }}H{{ ds_x }}z"/>
+  <path class="dot-part" fill="url(#share-{{ include.id }}-one)" d="M0 0H{{ ds_x | plus: 10 }}V{{ ds_y }}H{{ ds_x }}V{{ ds_h }}H0z"/>
+</svg>

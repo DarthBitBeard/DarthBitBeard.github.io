@@ -858,7 +858,7 @@ html:not(.js) .job-dot { background: var(--blue); }
    100 attacks (_includes/dot-field.html). */
 .project-lead .project-head .live-dot { margin-left: 2px; }
 .project-lead .project-points { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 32px; }
-.project-lead .btn { align-self: flex-start; margin-top: 16px; }
+.lead-links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 16px; }
 .viz {
   margin: 4px 0 24px;
   padding: 22px 22px 18px;
@@ -1324,7 +1324,7 @@ html.sk-arriving .hero .reveal { transition-delay: calc(0.75s + var(--i, 0) * 90
   .viz-other strong { display: block; margin-bottom: 4px; }
   .dot-field--wide { display: none; }
   .dot-field--narrow { display: block; }
-  .project-lead .btn { align-self: stretch; }
+  .lead-links .btn { flex: 1 1 100%; padding-left: 10px; padding-right: 10px; font-size: 0.92rem; }
   .education ul { margin-left: 0; flex-direction: column; }
   .contact-card { padding: 52px 20px; border-radius: 26px; }
   .contact-email { padding: 14px 20px; }
