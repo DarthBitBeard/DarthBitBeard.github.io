@@ -1214,13 +1214,14 @@ html.sk-arriving .hero .reveal { transition-delay: calc(0.75s + var(--i, 0) * 90
   .hero-split { grid-template-columns: 1fr; gap: 20px; text-align: center; }
   .hero-sub { margin-left: auto; margin-right: auto; }
   .hero-ctas, .hero-pills { justify-content: center; }
-  /* On phones the photo becomes a small round portrait above the name, so it
-     is seen without scrolling past the whole hero. */
-  .photo-card { order: -1; justify-self: center; max-width: 136px; }
-  .photo-frame { aspect-ratio: 1; border-radius: 50%; }
-  .photo-frame img { object-position: 50% 28%; }
-  .photo-glow { inset: 6%; border-radius: 50%; filter: blur(24px); }
-  .float-badge { display: none; }
+  /* On phones the photo sits above the name. It is the desktop card, sized by
+     the screen's width and height so the name still shows without scrolling.
+     The badges are smaller and hang further out, to stay off the face. */
+  .photo-card { order: -1; justify-self: center; max-width: clamp(160px, min(54vw, 36vh), 280px); margin-bottom: 14px; }
+  .photo-glow { filter: blur(30px); }
+  .float-badge { gap: 7px; padding: 7px 11px; border-radius: 12px; font-size: 0.76rem; }
+  .float-badge--a { left: auto; right: 67%; }
+  .float-badge--b { right: -40px; }
   .about-layout { grid-template-columns: 1fr; gap: 32px; }
   /* Now strip: a sideways swipe row with the next card peeking in, instead of
      three full cards stacked down the page. It runs to the screen edges. */
@@ -1246,6 +1247,9 @@ html.sk-arriving .hero .reveal { transition-delay: calc(0.75s + var(--i, 0) * 90
   .job { grid-template-columns: 1fr; padding-left: 28px; }
   .job-dot { left: 1px; top: 4px; }
   .job-span { margin: 0 0 10px; text-align: left; padding: 0; }
+}
+@media (max-width: 360px) {
+  .float-badge { gap: 5px; padding: 6px 8px; font-size: 0.72rem; }
 }
 @media (max-width: 860px) {
   .footer-grid { grid-template-columns: 1fr; gap: 28px; }
@@ -1345,6 +1349,7 @@ html.sk-arriving .hero .reveal { transition-delay: calc(0.75s + var(--i, 0) * 90
     --bg: #fff; --bg-soft: #fff; --surface: #fff; --text: #111; --soft-text: #333; --muted: #555; --border: #ccc;
   }
   .nav, .progress, .scroll-hint, .hero-ctas, .hero-bg, .ticker, .float-badge, .photo-glow, .to-top, .contact-links, .copy-email, .section-link, .copy-toast, .cert-filter, .cert-more, .footer-cols, .nav-pill, .dark-band-bg, .contact-glow { display: none !important; }
+  .photo-card { max-width: 136px; }
   .cert-card[hidden] { display: flex !important; }
   .reveal { opacity: 1 !important; transform: none !important; }
   .section, .hero { padding: 24px 0; }
